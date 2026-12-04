@@ -43,12 +43,8 @@ def generate_stress():
             durations=[r.randint(1,1000) for _ in range(n)]
             releases=[r.randint(1,1000) for _ in range(m)]
             path=write(f'{label}_{seed}',n,sorted(edges),durations,releases,costs,destination)
-            loads=[0]*m
-            for i,j in pairs:loads[j]+=1
-            order_vars=sum(v*(v-1)//2 for v in loads)
             manifest.append(dict(file=path.name,seed=seed,n=n,q=q,m=m,k=k,shape=shape,
-                                 expected_count=n,order_variables=order_vars,
-                                 nonoverlap_constraints=2*order_vars,
+                                 expected_count=n,
                                  sha256=hashlib.sha256(path.read_bytes()).hexdigest()))
     (destination/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
 

@@ -3,7 +3,7 @@ import resource
 
 
 def limit_memory(memory_mb):
-    """Return a child setup callback; benchmark launches children sequentially."""
+    """Return a preexec_fn callback; call it only from a single-threaded parent process."""
     def apply():
         size = memory_mb * 1024 * 1024
         resource.setrlimit(resource.RLIMIT_AS, (size, size))

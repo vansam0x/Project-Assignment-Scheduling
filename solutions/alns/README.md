@@ -1,6 +1,6 @@
 # ALNS bằng C++17
 
-Thuật toán sử dụng cùng quy ước với [mô hình MILP](../milp/model.md). Đây là heuristic cho hai tiêu chí cuối; không chứng minh tối ưu makespan hay chi phí.
+Thuật toán sử dụng cùng quy ước với [mô hình CP-SAT](../cpsat/model.md). Đây là heuristic cho hai tiêu chí cuối; không chứng minh tối ưu makespan hay chi phí.
 
 Xem thêm [các heuristic khác](../heuristics/README.md) và [kết quả so sánh dạng CSV](../../tests/results/).
 
@@ -12,7 +12,7 @@ Vì vậy số công việc của ALNS là tối ưu chính xác; phần tìm ki
 
 ## Biểu diễn và giải mã
 
-Nghiệm lưu thứ tự công việc và đội được chọn. Bộ giải mã chọn công việc đang sẵn sàng theo độ ưu tiên trong thứ tự đó, rồi xếp vào cuối lịch đội tại thời điểm sớm nhất thỏa tiền nhiệm và thời điểm sẵn sàng. Cách nối vào cuối luôn bảo đảm không chồng lấn, nhưng không khai thác hết các khoảng trống giữa các công việc trên cùng đội; đây là một giới hạn của không gian tìm kiếm hiện tại.
+Nghiệm lưu thứ tự công việc và đội được chọn. Bộ giải mã chọn công việc đang sẵn sàng theo độ ưu tiên trong thứ tự đó, rồi đặt vào khoảng trống sớm nhất đủ dài trên lịch đội, không sớm hơn thời điểm thỏa tiền nhiệm và thời điểm sẵn sàng. Mỗi ứng viên có makespan không lớn hơn nghiệm tốt nhất được polish chi phí trên một bản sao trước khi so sánh; xem [phần dùng chung](../heuristics/README.md#phần-dùng-chung-solutionscommonschedulinghpp).
 
 ## Destroy, repair và thích nghi
 
@@ -32,9 +32,9 @@ Ba chính sách repair cho các công việc bị xóa:
 
 Có 9 tổ hợp destroy–repair. Chọn bằng roulette theo trọng số, khởi tạo bằng 1. Sau mỗi lần dùng, cập nhật `w = 0.9*w + 0.1*reward`: thưởng 8 khi cải thiện nghiệm tốt nhất, 4 khi cải thiện nghiệm hiện tại, 1 khi được chấp nhận, 0.1 khi bị từ chối.
 
-Tiêu chí chấp nhận cho phép bước xấu theo xác suất simulated annealing. Nhiệt độ giảm tuyến tính từ khoảng 5% makespan tốt nhất tới mức sàn 0.01; khi makespan bằng nhau, dùng chênh lệch chi phí chuẩn hóa để thăm dò. Nghiệm tốt nhất luôn được lưu và so sánh đúng thứ tự từ điển, dù nghiệm hiện tại có thể tạm thời xấu hơn.
+Tiêu chí chấp nhận cho phép bước xấu theo xác suất simulated annealing. Nhiệt độ giảm tuyến tính từ khoảng 5% makespan tốt nhất tới mức sàn 0.01. Khi nghiệm tốt nhất đã đạt cận dưới makespan, không nhận bước làm tăng makespan nữa. Ứng viên có cùng makespan với nghiệm hiện tại luôn được nhận (đi ngang) để đa dạng hóa; chi phí được tối ưu bằng polish nghiệm tốt nhất. Thử nghiệm cho thấy từ chối các bước đi ngang đắt hơn làm makespan cuối cùng dài hơn. Nghiệm tốt nhất luôn được lưu và so sánh đúng thứ tự từ điển, dù nghiệm hiện tại có thể tạm thời xấu hơn.
 
-Đây là ALNS với repair tham lam, chưa có regret-k insertion, giải bài toán con bằng MILP hay cơ chế restart. Không bảo đảm chất lượng đồng đều trên mọi dữ liệu.
+Đây là ALNS với repair tham lam, chưa có regret-k insertion, giải bài toán con bằng CP-SAT hay cơ chế restart. Không bảo đảm chất lượng đồng đều trên mọi dữ liệu.
 
 ## Chạy
 
@@ -49,6 +49,6 @@ cmake --build .build --target alns --parallel
 .build/alns 0 0 < tests/data/small/sample.txt
 ```
 
-Lịch xuất stdout theo đề bài, tóm tắt mục tiêu xuất stderr. Đầu vào dùng số nguyên và chỉ số hợp lệ như đề; chi phí/tổng thời gian phải nằm trong miền `long long` của C++. Bộ sinh test sử dụng chi phí nhỏ để tránh tràn số và giới hạn số học của bộ giải MILP.
+Lịch xuất stdout theo đề bài, tóm tắt mục tiêu xuất stderr. Đầu vào dùng số nguyên và chỉ số hợp lệ như đề; chi phí/tổng thời gian phải nằm trong miền `long long` của C++. Bộ sinh test sử dụng chi phí nhỏ để tránh tràn số.
 
 Xem [bộ thử](../../tests/README.md) và [kết quả thực nghiệm](../../tests/results/).

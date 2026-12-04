@@ -15,7 +15,7 @@ class ReportTests(unittest.TestCase):
                     seconds=1, status='validated')
         rows = [dict(base, algorithm='sa', seed=seed, count=r, makespan=t, cost=c)
                 for seed, r, t, c in [(1, 5, 20, 1), (2, 5, 10, 100), (3, 5, 10, 100)]]
-        rows.append(dict(base, algorithm='milp', seed='', count='', makespan='', cost='', status='memory_limit'))
+        rows.append(dict(base, algorithm='cpsat', seed='', count='', makespan='', cost='', status='memory_limit'))
         rows.append(dict(base, algorithm='greedy', seed=0, count=0, makespan=0, cost=0))
         with tempfile.TemporaryDirectory() as directory:
             save_reports(Path(directory), rows)
@@ -26,7 +26,7 @@ class ReportTests(unittest.TestCase):
             self.assertEqual(row['sa_runs'], '3')
             self.assertEqual(row['best_algorithms'], 'sa')
             self.assertEqual(row['greedy_result'], '(0, 0, 0)')
-            self.assertEqual(row['milp_result'], 'no_solution')
+            self.assertEqual(row['cpsat_result'], 'no_solution')
             self.assertEqual(row['alns_result'], 'not_run')
             with (Path(directory) / 'timing.csv').open() as stream:
                 self.assertEqual(len(list(csv.DictReader(stream))), len(rows))
