@@ -1,0 +1,714 @@
+nohup: ignoring input
+[benchmark] suite=all time_limit=30s memory=2048MiB seeds=[1, 2, 3] workers=8 jobs=3 cpsat_only=False
+[benchmark] results=/home/vansam/Documents/Planning-Optimization/Project-Assignment-Scheduling/tests/results
+[benchmark] prepared 27 instance(s)
+[benchmark] building C++ algorithms
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/vansam/Documents/Planning-Optimization/Project-Assignment-Scheduling/.build
+[100%] Built target alns
+[100%] Built target heuristics
+[benchmark] C++ algorithms ready
+[benchmark] small/cost_tie: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] small/cost_tie: done algorithm=cpsat status=optimal phase=cost R/T/C=(1,3,-5) elapsed=0.369s
+[benchmark] small/cost_tie: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] small/cost_tie: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] small/cost_tie: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] small/cost_tie: done algorithm=greedy seed=0 status=validated R/T/C=(1,3,-5) elapsed=0.003s
+[benchmark] small/cost_tie: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] small/cost_tie: done algorithm=lpt seed=0 status=validated R/T/C=(1,3,-5) elapsed=0.003s
+[benchmark] small/cost_tie: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] small/cost_tie: done algorithm=critical_path seed=0 status=validated R/T/C=(1,3,-5) elapsed=0.003s
+[benchmark] small/cost_tie: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] small/cost_tie: done algorithm=multistart seed=1 status=validated R/T/C=(1,3,-5) elapsed=29.901s
+[benchmark] small/cost_tie: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] small/cost_tie: done algorithm=multistart seed=2 status=validated R/T/C=(1,3,-5) elapsed=29.900s
+[benchmark] small/cost_tie: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] small/cost_tie: done algorithm=multistart seed=3 status=validated R/T/C=(1,3,-5) elapsed=29.900s
+[benchmark] small/cost_tie: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] small/cost_tie: done algorithm=sa seed=1 status=validated R/T/C=(1,3,-5) elapsed=29.901s
+[benchmark] small/cost_tie: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] small/cost_tie: done algorithm=sa seed=2 status=validated R/T/C=(1,3,-5) elapsed=29.900s
+[benchmark] small/cost_tie: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] small/cost_tie: done algorithm=sa seed=3 status=validated R/T/C=(1,3,-5) elapsed=29.900s
+[benchmark] small/cost_tie: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] small/cost_tie: done algorithm=alns seed=1 status=validated R/T/C=(1,3,-5) elapsed=29.901s
+[benchmark] small/cost_tie: done algorithm=alns seed=2 status=validated R/T/C=(1,3,-5) elapsed=29.900s
+[benchmark] small/cost_tie: done algorithm=alns seed=3 status=validated R/T/C=(1,3,-5) elapsed=29.900s
+[benchmark] small/cycle: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] small/cycle: done algorithm=cpsat status=optimal phase=cost R/T/C=(0,0,0) elapsed=0.359s
+[benchmark] small/cycle: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] small/cycle: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] small/cycle: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] small/cycle: done algorithm=greedy seed=0 status=validated R/T/C=(0,0,0) elapsed=0.003s
+[benchmark] small/cycle: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] small/cycle: done algorithm=lpt seed=0 status=validated R/T/C=(0,0,0) elapsed=0.003s
+[benchmark] small/cycle: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] small/cycle: done algorithm=critical_path seed=0 status=validated R/T/C=(0,0,0) elapsed=0.003s
+[benchmark] small/cycle: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] small/cycle: done algorithm=multistart seed=1 status=validated R/T/C=(0,0,0) elapsed=0.003s
+[benchmark] small/cycle: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] small/cycle: done algorithm=multistart seed=2 status=validated R/T/C=(0,0,0) elapsed=0.004s
+[benchmark] small/cycle: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] small/cycle: done algorithm=sa seed=1 status=validated R/T/C=(0,0,0) elapsed=0.004s
+[benchmark] small/cycle: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] small/cycle: done algorithm=multistart seed=3 status=validated R/T/C=(0,0,0) elapsed=0.006s
+[benchmark] small/cycle: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] small/cycle: done algorithm=sa seed=2 status=validated R/T/C=(0,0,0) elapsed=0.004s
+[benchmark] small/cycle: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] small/cycle: done algorithm=sa seed=3 status=validated R/T/C=(0,0,0) elapsed=0.003s
+[benchmark] small/cycle: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] small/cycle: done algorithm=alns seed=2 status=validated R/T/C=(0,0,0) elapsed=0.003s
+[benchmark] small/cycle: done algorithm=alns seed=1 status=validated R/T/C=(0,0,0) elapsed=0.004s
+[benchmark] small/cycle: done algorithm=alns seed=3 status=validated R/T/C=(0,0,0) elapsed=0.003s
+[benchmark] small/large_0: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] small/large_0: done algorithm=cpsat status=optimal phase=cost R/T/C=(60,102,2499) elapsed=3.452s
+[benchmark] small/large_0: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] small/large_0: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] small/large_0: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] small/large_0: done algorithm=greedy seed=0 status=validated R/T/C=(60,154,2606) elapsed=0.004s
+[benchmark] small/large_0: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] small/large_0: done algorithm=lpt seed=0 status=validated R/T/C=(60,159,2223) elapsed=0.003s
+[benchmark] small/large_0: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] small/large_0: done algorithm=critical_path seed=0 status=validated R/T/C=(60,118,2525) elapsed=0.003s
+[benchmark] small/large_0: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] small/large_0: done algorithm=multistart seed=1 status=validated R/T/C=(60,116,2701) elapsed=29.901s
+[benchmark] small/large_0: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] small/large_0: done algorithm=multistart seed=2 status=validated R/T/C=(60,117,2469) elapsed=29.901s
+[benchmark] small/large_0: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] small/large_0: done algorithm=multistart seed=3 status=validated R/T/C=(60,118,2622) elapsed=29.901s
+[benchmark] small/large_0: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] small/large_0: done algorithm=sa seed=1 status=validated R/T/C=(60,107,2378) elapsed=29.901s
+[benchmark] small/large_0: done algorithm=sa seed=2 status=validated R/T/C=(60,105,2554) elapsed=29.901s
+[benchmark] small/large_0: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] small/large_0: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] small/large_0: done algorithm=sa seed=3 status=validated R/T/C=(60,107,2400) elapsed=29.901s
+[benchmark] small/large_0: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] small/large_0: done algorithm=alns seed=1 status=validated R/T/C=(60,112,2107) elapsed=29.901s
+[benchmark] small/large_0: done algorithm=alns seed=2 status=validated R/T/C=(60,112,2384) elapsed=29.901s
+[benchmark] small/large_0: done algorithm=alns seed=3 status=validated R/T/C=(60,114,2327) elapsed=29.901s
+[benchmark] small/large_1: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] small/large_1: done algorithm=cpsat status=optimal phase=cost R/T/C=(60,120,1857) elapsed=1.367s
+[benchmark] small/large_1: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] small/large_1: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] small/large_1: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] small/large_1: done algorithm=greedy seed=0 status=validated R/T/C=(60,169,3258) elapsed=0.004s
+[benchmark] small/large_1: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] small/large_1: done algorithm=critical_path seed=0 status=validated R/T/C=(60,134,2275) elapsed=0.005s
+[benchmark] small/large_1: done algorithm=lpt seed=0 status=validated R/T/C=(60,169,1936) elapsed=0.006s
+[benchmark] small/large_1: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] small/large_1: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] small/large_1: done algorithm=multistart seed=1 status=validated R/T/C=(60,121,2697) elapsed=29.901s
+[benchmark] small/large_1: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] small/large_1: done algorithm=multistart seed=3 status=validated R/T/C=(60,121,2614) elapsed=29.901s
+[benchmark] small/large_1: done algorithm=multistart seed=2 status=validated R/T/C=(60,120,2526) elapsed=29.901s
+[benchmark] small/large_1: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] small/large_1: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] small/large_1: done algorithm=sa seed=1 status=validated R/T/C=(60,120,1967) elapsed=29.901s
+[benchmark] small/large_1: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] small/large_1: done algorithm=sa seed=3 status=validated R/T/C=(60,120,2001) elapsed=29.901s
+[benchmark] small/large_1: done algorithm=sa seed=2 status=validated R/T/C=(60,120,1994) elapsed=29.901s
+[benchmark] small/large_1: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] small/large_1: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] small/large_1: done algorithm=alns seed=1 status=validated R/T/C=(60,120,2047) elapsed=29.901s
+[benchmark] small/large_1: done algorithm=alns seed=2 status=validated R/T/C=(60,120,2064) elapsed=29.900s
+[benchmark] small/large_1: done algorithm=alns seed=3 status=validated R/T/C=(60,120,2065) elapsed=29.901s
+[benchmark] small/large_2: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] small/large_2: done algorithm=cpsat status=optimal phase=cost R/T/C=(60,106,2936) elapsed=24.586s
+[benchmark] small/large_2: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] small/large_2: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] small/large_2: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] small/large_2: done algorithm=greedy seed=0 status=validated R/T/C=(60,159,2776) elapsed=0.004s
+[benchmark] small/large_2: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] small/large_2: done algorithm=lpt seed=0 status=validated R/T/C=(60,170,2119) elapsed=0.005s
+[benchmark] small/large_2: done algorithm=critical_path seed=0 status=validated R/T/C=(60,158,2046) elapsed=0.004s
+[benchmark] small/large_2: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] small/large_2: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] small/large_2: done algorithm=multistart seed=1 status=validated R/T/C=(60,119,2540) elapsed=29.901s
+[benchmark] small/large_2: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] small/large_2: done algorithm=multistart seed=2 status=validated R/T/C=(60,117,2582) elapsed=29.901s
+[benchmark] small/large_2: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] small/large_2: done algorithm=multistart seed=3 status=validated R/T/C=(60,119,2573) elapsed=29.901s
+[benchmark] small/large_2: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] small/large_2: done algorithm=sa seed=1 status=validated R/T/C=(60,109,2551) elapsed=29.901s
+[benchmark] small/large_2: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] small/large_2: done algorithm=sa seed=2 status=validated R/T/C=(60,109,2702) elapsed=29.901s
+[benchmark] small/large_2: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] small/large_2: done algorithm=sa seed=3 status=validated R/T/C=(60,108,2654) elapsed=29.901s
+[benchmark] small/large_2: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] small/large_2: done algorithm=alns seed=1 status=validated R/T/C=(60,115,2436) elapsed=29.901s
+[benchmark] small/large_2: done algorithm=alns seed=2 status=validated R/T/C=(60,115,2439) elapsed=29.900s
+[benchmark] small/large_2: done algorithm=alns seed=3 status=validated R/T/C=(60,115,2453) elapsed=29.900s
+[benchmark] small/medium_0: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] small/medium_0: done algorithm=cpsat status=optimal phase=cost R/T/C=(20,81,1035) elapsed=0.381s
+[benchmark] small/medium_0: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] small/medium_0: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] small/medium_0: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] small/medium_0: done algorithm=greedy seed=0 status=validated R/T/C=(20,100,967) elapsed=0.004s
+[benchmark] small/medium_0: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] small/medium_0: done algorithm=lpt seed=0 status=validated R/T/C=(20,131,698) elapsed=0.004s
+[benchmark] small/medium_0: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] small/medium_0: done algorithm=critical_path seed=0 status=validated R/T/C=(20,105,1024) elapsed=0.004s
+[benchmark] small/medium_0: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] small/medium_0: done algorithm=multistart seed=1 status=validated R/T/C=(20,81,1094) elapsed=29.901s
+[benchmark] small/medium_0: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] small/medium_0: done algorithm=multistart seed=2 status=validated R/T/C=(20,81,1035) elapsed=29.901s
+[benchmark] small/medium_0: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] small/medium_0: done algorithm=multistart seed=3 status=validated R/T/C=(20,81,1094) elapsed=29.900s
+[benchmark] small/medium_0: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] small/medium_0: done algorithm=sa seed=1 status=validated R/T/C=(20,81,1035) elapsed=29.901s
+[benchmark] small/medium_0: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] small/medium_0: done algorithm=sa seed=2 status=validated R/T/C=(20,81,1035) elapsed=29.900s
+[benchmark] small/medium_0: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] small/medium_0: done algorithm=sa seed=3 status=validated R/T/C=(20,81,1035) elapsed=29.900s
+[benchmark] small/medium_0: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] small/medium_0: done algorithm=alns seed=1 status=validated R/T/C=(20,81,1035) elapsed=29.901s
+[benchmark] small/medium_0: done algorithm=alns seed=2 status=validated R/T/C=(20,81,1035) elapsed=29.900s
+[benchmark] small/medium_0: done algorithm=alns seed=3 status=validated R/T/C=(20,81,1035) elapsed=29.900s
+[benchmark] small/medium_1: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] small/medium_1: done algorithm=cpsat status=optimal phase=cost R/T/C=(20,81,969) elapsed=0.371s
+[benchmark] small/medium_1: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] small/medium_1: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] small/medium_1: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] small/medium_1: done algorithm=greedy seed=0 status=validated R/T/C=(20,104,1061) elapsed=0.004s
+[benchmark] small/medium_1: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] small/medium_1: done algorithm=lpt seed=0 status=validated R/T/C=(20,107,961) elapsed=0.004s
+[benchmark] small/medium_1: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] small/medium_1: done algorithm=critical_path seed=0 status=validated R/T/C=(20,100,983) elapsed=0.004s
+[benchmark] small/medium_1: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] small/medium_1: done algorithm=multistart seed=1 status=validated R/T/C=(20,81,980) elapsed=29.901s
+[benchmark] small/medium_1: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] small/medium_1: done algorithm=multistart seed=2 status=validated R/T/C=(20,81,980) elapsed=29.901s
+[benchmark] small/medium_1: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] small/medium_1: done algorithm=multistart seed=3 status=validated R/T/C=(20,81,980) elapsed=29.900s
+[benchmark] small/medium_1: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] small/medium_1: done algorithm=sa seed=1 status=validated R/T/C=(20,81,969) elapsed=29.901s
+[benchmark] small/medium_1: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] small/medium_1: done algorithm=sa seed=2 status=validated R/T/C=(20,81,969) elapsed=29.901s
+[benchmark] small/medium_1: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] small/medium_1: done algorithm=sa seed=3 status=validated R/T/C=(20,81,969) elapsed=29.900s
+[benchmark] small/medium_1: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] small/medium_1: done algorithm=alns seed=1 status=validated R/T/C=(20,81,969) elapsed=29.901s
+[benchmark] small/medium_1: done algorithm=alns seed=2 status=validated R/T/C=(20,81,969) elapsed=29.900s
+[benchmark] small/medium_1: done algorithm=alns seed=3 status=validated R/T/C=(20,81,969) elapsed=29.900s
+[benchmark] small/medium_2: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] small/medium_2: done algorithm=cpsat status=optimal phase=cost R/T/C=(20,103,925) elapsed=0.378s
+[benchmark] small/medium_2: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] small/medium_2: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] small/medium_2: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] small/medium_2: done algorithm=greedy seed=0 status=validated R/T/C=(20,131,926) elapsed=0.003s
+[benchmark] small/medium_2: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] small/medium_2: done algorithm=lpt seed=0 status=validated R/T/C=(20,166,674) elapsed=0.004s
+[benchmark] small/medium_2: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] small/medium_2: done algorithm=critical_path seed=0 status=validated R/T/C=(20,111,904) elapsed=0.005s
+[benchmark] small/medium_2: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] small/medium_2: done algorithm=multistart seed=1 status=validated R/T/C=(20,103,925) elapsed=29.901s
+[benchmark] small/medium_2: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] small/medium_2: done algorithm=multistart seed=2 status=validated R/T/C=(20,103,925) elapsed=29.900s
+[benchmark] small/medium_2: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] small/medium_2: done algorithm=multistart seed=3 status=validated R/T/C=(20,103,925) elapsed=29.900s
+[benchmark] small/medium_2: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] small/medium_2: done algorithm=sa seed=1 status=validated R/T/C=(20,103,925) elapsed=29.901s
+[benchmark] small/medium_2: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] small/medium_2: done algorithm=sa seed=2 status=validated R/T/C=(20,103,925) elapsed=29.901s
+[benchmark] small/medium_2: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] small/medium_2: done algorithm=sa seed=3 status=validated R/T/C=(20,103,925) elapsed=29.900s
+[benchmark] small/medium_2: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] small/medium_2: done algorithm=alns seed=1 status=validated R/T/C=(20,103,925) elapsed=29.901s
+[benchmark] small/medium_2: done algorithm=alns seed=2 status=validated R/T/C=(20,103,925) elapsed=29.901s
+[benchmark] small/medium_2: done algorithm=alns seed=3 status=validated R/T/C=(20,103,925) elapsed=29.900s
+[benchmark] small/missing_team: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] small/missing_team: done algorithm=cpsat status=optimal phase=cost R/T/C=(0,0,0) elapsed=0.337s
+[benchmark] small/missing_team: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] small/missing_team: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] small/missing_team: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] small/missing_team: done algorithm=greedy seed=0 status=validated R/T/C=(0,0,0) elapsed=0.004s
+[benchmark] small/missing_team: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] small/missing_team: done algorithm=lpt seed=0 status=validated R/T/C=(0,0,0) elapsed=0.004s
+[benchmark] small/missing_team: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] small/missing_team: done algorithm=critical_path seed=0 status=validated R/T/C=(0,0,0) elapsed=0.005s
+[benchmark] small/missing_team: done algorithm=multistart seed=1 status=validated R/T/C=(0,0,0) elapsed=0.004s
+[benchmark] small/missing_team: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] small/missing_team: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] small/missing_team: done algorithm=multistart seed=2 status=validated R/T/C=(0,0,0) elapsed=0.004s
+[benchmark] small/missing_team: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] small/missing_team: done algorithm=sa seed=1 status=validated R/T/C=(0,0,0) elapsed=0.004s
+[benchmark] small/missing_team: done algorithm=multistart seed=3 status=validated R/T/C=(0,0,0) elapsed=0.004s
+[benchmark] small/missing_team: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] small/missing_team: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] small/missing_team: done algorithm=sa seed=2 status=validated R/T/C=(0,0,0) elapsed=0.003s
+[benchmark] small/missing_team: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] small/missing_team: done algorithm=alns seed=1 status=validated R/T/C=(0,0,0) elapsed=0.003s
+[benchmark] small/missing_team: done algorithm=sa seed=3 status=validated R/T/C=(0,0,0) elapsed=0.003s
+[benchmark] small/missing_team: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] small/missing_team: done algorithm=alns seed=2 status=validated R/T/C=(0,0,0) elapsed=0.003s
+[benchmark] small/missing_team: done algorithm=alns seed=3 status=validated R/T/C=(0,0,0) elapsed=0.003s
+[benchmark] small/priority: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] small/priority: done algorithm=cpsat status=optimal phase=cost R/T/C=(1,3,10) elapsed=0.344s
+[benchmark] small/priority: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] small/priority: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] small/priority: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] small/priority: done algorithm=greedy seed=0 status=validated R/T/C=(1,3,10) elapsed=0.004s
+[benchmark] small/priority: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] small/priority: done algorithm=lpt seed=0 status=validated R/T/C=(1,3,10) elapsed=0.004s
+[benchmark] small/priority: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] small/priority: done algorithm=critical_path seed=0 status=validated R/T/C=(1,3,10) elapsed=0.003s
+[benchmark] small/priority: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] small/priority: done algorithm=multistart seed=1 status=validated R/T/C=(1,3,10) elapsed=29.901s
+[benchmark] small/priority: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] small/priority: done algorithm=multistart seed=2 status=validated R/T/C=(1,3,10) elapsed=29.901s
+[benchmark] small/priority: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] small/priority: done algorithm=multistart seed=3 status=validated R/T/C=(1,3,10) elapsed=29.900s
+[benchmark] small/priority: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] small/priority: done algorithm=sa seed=1 status=validated R/T/C=(1,3,10) elapsed=29.901s
+[benchmark] small/priority: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] small/priority: done algorithm=sa seed=2 status=validated R/T/C=(1,3,10) elapsed=29.901s
+[benchmark] small/priority: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] small/priority: done algorithm=sa seed=3 status=validated R/T/C=(1,3,10) elapsed=29.900s
+[benchmark] small/priority: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] small/priority: done algorithm=alns seed=1 status=validated R/T/C=(1,3,10) elapsed=29.901s
+[benchmark] small/priority: done algorithm=alns seed=2 status=validated R/T/C=(1,3,10) elapsed=29.901s
+[benchmark] small/priority: done algorithm=alns seed=3 status=validated R/T/C=(1,3,10) elapsed=29.900s
+[benchmark] small/sample: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] small/sample: done algorithm=cpsat status=optimal phase=cost R/T/C=(5,235,145) elapsed=0.361s
+[benchmark] small/sample: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] small/sample: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] small/sample: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] small/sample: done algorithm=greedy seed=0 status=validated R/T/C=(5,235,145) elapsed=0.003s
+[benchmark] small/sample: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] small/sample: done algorithm=lpt seed=0 status=validated R/T/C=(5,235,150) elapsed=0.005s
+[benchmark] small/sample: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] small/sample: done algorithm=critical_path seed=0 status=validated R/T/C=(5,235,150) elapsed=0.005s
+[benchmark] small/sample: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] small/sample: done algorithm=multistart seed=1 status=validated R/T/C=(5,235,145) elapsed=29.901s
+[benchmark] small/sample: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] small/sample: done algorithm=multistart seed=2 status=validated R/T/C=(5,235,145) elapsed=29.901s
+[benchmark] small/sample: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] small/sample: done algorithm=multistart seed=3 status=validated R/T/C=(5,235,145) elapsed=29.900s
+[benchmark] small/sample: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] small/sample: done algorithm=sa seed=1 status=validated R/T/C=(5,235,145) elapsed=29.900s
+[benchmark] small/sample: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] small/sample: done algorithm=sa seed=2 status=validated R/T/C=(5,235,145) elapsed=29.900s
+[benchmark] small/sample: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] small/sample: done algorithm=sa seed=3 status=validated R/T/C=(5,235,145) elapsed=29.901s
+[benchmark] small/sample: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] small/sample: done algorithm=alns seed=1 status=validated R/T/C=(5,235,145) elapsed=29.901s
+[benchmark] small/sample: done algorithm=alns seed=2 status=validated R/T/C=(5,235,145) elapsed=29.900s
+[benchmark] small/sample: done algorithm=alns seed=3 status=validated R/T/C=(5,235,145) elapsed=29.900s
+[benchmark] small/single_team: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] small/single_team: done algorithm=cpsat status=optimal phase=cost R/T/C=(4,11,10) elapsed=0.367s
+[benchmark] small/single_team: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] small/single_team: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] small/single_team: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] small/single_team: done algorithm=greedy seed=0 status=validated R/T/C=(4,11,10) elapsed=0.003s
+[benchmark] small/single_team: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] small/single_team: done algorithm=lpt seed=0 status=validated R/T/C=(4,11,10) elapsed=0.003s
+[benchmark] small/single_team: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] small/single_team: done algorithm=critical_path seed=0 status=validated R/T/C=(4,11,10) elapsed=0.004s
+[benchmark] small/single_team: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] small/single_team: done algorithm=multistart seed=1 status=validated R/T/C=(4,11,10) elapsed=29.901s
+[benchmark] small/single_team: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] small/single_team: done algorithm=multistart seed=2 status=validated R/T/C=(4,11,10) elapsed=29.901s
+[benchmark] small/single_team: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] small/single_team: done algorithm=multistart seed=3 status=validated R/T/C=(4,11,10) elapsed=29.901s
+[benchmark] small/single_team: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] small/single_team: done algorithm=sa seed=1 status=validated R/T/C=(4,11,10) elapsed=29.901s
+[benchmark] small/single_team: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] small/single_team: done algorithm=sa seed=2 status=validated R/T/C=(4,11,10) elapsed=29.900s
+[benchmark] small/single_team: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] small/single_team: done algorithm=sa seed=3 status=validated R/T/C=(4,11,10) elapsed=29.901s
+[benchmark] small/single_team: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] small/single_team: done algorithm=alns seed=1 status=validated R/T/C=(4,11,10) elapsed=29.901s
+[benchmark] small/single_team: done algorithm=alns seed=2 status=validated R/T/C=(4,11,10) elapsed=29.900s
+[benchmark] small/single_team: done algorithm=alns seed=3 status=validated R/T/C=(4,11,10) elapsed=29.900s
+[benchmark] small/small_0: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] small/small_0: done algorithm=cpsat status=optimal phase=cost R/T/C=(8,63,424) elapsed=0.373s
+[benchmark] small/small_0: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] small/small_0: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] small/small_0: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] small/small_0: done algorithm=greedy seed=0 status=validated R/T/C=(8,92,428) elapsed=0.003s
+[benchmark] small/small_0: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] small/small_0: done algorithm=lpt seed=0 status=validated R/T/C=(8,80,424) elapsed=0.004s
+[benchmark] small/small_0: done algorithm=critical_path seed=0 status=validated R/T/C=(8,73,424) elapsed=0.003s
+[benchmark] small/small_0: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] small/small_0: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] small/small_0: done algorithm=multistart seed=1 status=validated R/T/C=(8,63,424) elapsed=29.901s
+[benchmark] small/small_0: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] small/small_0: done algorithm=multistart seed=2 status=validated R/T/C=(8,63,424) elapsed=29.900s
+[benchmark] small/small_0: done algorithm=multistart seed=3 status=validated R/T/C=(8,63,424) elapsed=29.901s
+[benchmark] small/small_0: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] small/small_0: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] small/small_0: done algorithm=sa seed=1 status=validated R/T/C=(8,63,424) elapsed=29.900s
+[benchmark] small/small_0: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] small/small_0: done algorithm=sa seed=3 status=validated R/T/C=(8,63,424) elapsed=29.900s
+[benchmark] small/small_0: done algorithm=sa seed=2 status=validated R/T/C=(8,63,424) elapsed=29.901s
+[benchmark] small/small_0: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] small/small_0: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] small/small_0: done algorithm=alns seed=1 status=validated R/T/C=(8,63,424) elapsed=29.901s
+[benchmark] small/small_0: done algorithm=alns seed=2 status=validated R/T/C=(8,63,424) elapsed=29.900s
+[benchmark] small/small_0: done algorithm=alns seed=3 status=validated R/T/C=(8,63,424) elapsed=29.901s
+[benchmark] small/small_1: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] small/small_1: done algorithm=cpsat status=optimal phase=cost R/T/C=(8,55,448) elapsed=0.374s
+[benchmark] small/small_1: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] small/small_1: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] small/small_1: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] small/small_1: done algorithm=greedy seed=0 status=validated R/T/C=(8,59,522) elapsed=0.004s
+[benchmark] small/small_1: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] small/small_1: done algorithm=lpt seed=0 status=validated R/T/C=(8,55,478) elapsed=0.004s
+[benchmark] small/small_1: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] small/small_1: done algorithm=critical_path seed=0 status=validated R/T/C=(8,55,448) elapsed=0.004s
+[benchmark] small/small_1: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] small/small_1: done algorithm=multistart seed=1 status=validated R/T/C=(8,55,448) elapsed=29.901s
+[benchmark] small/small_1: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] small/small_1: done algorithm=multistart seed=2 status=validated R/T/C=(8,55,448) elapsed=29.901s
+[benchmark] small/small_1: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] small/small_1: done algorithm=multistart seed=3 status=validated R/T/C=(8,55,448) elapsed=29.900s
+[benchmark] small/small_1: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] small/small_1: done algorithm=sa seed=1 status=validated R/T/C=(8,55,448) elapsed=29.900s
+[benchmark] small/small_1: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] small/small_1: done algorithm=sa seed=2 status=validated R/T/C=(8,55,448) elapsed=29.900s
+[benchmark] small/small_1: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] small/small_1: done algorithm=sa seed=3 status=validated R/T/C=(8,55,448) elapsed=29.900s
+[benchmark] small/small_1: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] small/small_1: done algorithm=alns seed=1 status=validated R/T/C=(8,55,448) elapsed=29.901s
+[benchmark] small/small_1: done algorithm=alns seed=2 status=validated R/T/C=(8,55,448) elapsed=29.901s
+[benchmark] small/small_1: done algorithm=alns seed=3 status=validated R/T/C=(8,55,448) elapsed=29.900s
+[benchmark] small/small_2: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] small/small_2: done algorithm=cpsat status=optimal phase=cost R/T/C=(8,66,319) elapsed=0.363s
+[benchmark] small/small_2: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] small/small_2: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] small/small_2: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] small/small_2: done algorithm=greedy seed=0 status=validated R/T/C=(8,72,319) elapsed=0.003s
+[benchmark] small/small_2: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] small/small_2: done algorithm=lpt seed=0 status=validated R/T/C=(8,66,319) elapsed=0.004s
+[benchmark] small/small_2: done algorithm=critical_path seed=0 status=validated R/T/C=(8,91,317) elapsed=0.004s
+[benchmark] small/small_2: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] small/small_2: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] small/small_2: done algorithm=multistart seed=1 status=validated R/T/C=(8,66,319) elapsed=29.901s
+[benchmark] small/small_2: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] small/small_2: done algorithm=multistart seed=2 status=validated R/T/C=(8,66,319) elapsed=29.901s
+[benchmark] small/small_2: done algorithm=multistart seed=3 status=validated R/T/C=(8,66,319) elapsed=29.900s
+[benchmark] small/small_2: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] small/small_2: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] small/small_2: done algorithm=sa seed=1 status=validated R/T/C=(8,66,319) elapsed=29.900s
+[benchmark] small/small_2: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] small/small_2: done algorithm=sa seed=2 status=validated R/T/C=(8,66,319) elapsed=29.900s
+[benchmark] small/small_2: done algorithm=sa seed=3 status=validated R/T/C=(8,66,319) elapsed=29.900s
+[benchmark] small/small_2: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] small/small_2: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] small/small_2: done algorithm=alns seed=1 status=validated R/T/C=(8,66,319) elapsed=29.901s
+[benchmark] small/small_2: done algorithm=alns seed=2 status=validated R/T/C=(8,66,319) elapsed=29.900s
+[benchmark] small/small_2: done algorithm=alns seed=3 status=validated R/T/C=(8,66,319) elapsed=29.901s
+[benchmark] stress/bottleneck_2026: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] stress/bottleneck_2026: done algorithm=cpsat status=feasible phase=makespan R/T/C=(1000,52802,509427) elapsed=29.167s
+[benchmark] stress/bottleneck_2026: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2026: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2026: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2026: done algorithm=greedy seed=0 status=validated R/T/C=(1000,52833,508684) elapsed=0.008s
+[benchmark] stress/bottleneck_2026: done algorithm=lpt seed=0 status=validated R/T/C=(1000,52920,242986) elapsed=0.009s
+[benchmark] stress/bottleneck_2026: done algorithm=critical_path seed=0 status=validated R/T/C=(1000,51911,495743) elapsed=0.009s
+[benchmark] stress/bottleneck_2026: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2026: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2026: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2026: done algorithm=multistart seed=1 status=validated R/T/C=(1000,52833,371813) elapsed=29.901s
+[benchmark] stress/bottleneck_2026: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2026: done algorithm=multistart seed=2 status=validated R/T/C=(1000,52833,371813) elapsed=29.901s
+[benchmark] stress/bottleneck_2026: done algorithm=multistart seed=3 status=validated R/T/C=(1000,52833,371813) elapsed=29.901s
+[benchmark] stress/bottleneck_2026: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2026: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2026: done algorithm=sa seed=1 status=validated R/T/C=(1000,52734,297393) elapsed=29.902s
+[benchmark] stress/bottleneck_2026: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2026: done algorithm=sa seed=2 status=validated R/T/C=(1000,52833,371813) elapsed=29.901s
+[benchmark] stress/bottleneck_2026: done algorithm=sa seed=3 status=validated R/T/C=(1000,52780,268383) elapsed=29.902s
+[benchmark] stress/bottleneck_2026: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2026: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2026: done algorithm=alns seed=1 status=validated R/T/C=(1000,52833,371813) elapsed=29.901s
+[benchmark] stress/bottleneck_2026: done algorithm=alns seed=2 status=validated R/T/C=(1000,52833,371813) elapsed=29.901s
+[benchmark] stress/bottleneck_2026: done algorithm=alns seed=3 status=validated R/T/C=(1000,52833,371813) elapsed=29.901s
+[benchmark] stress/bottleneck_2027: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] stress/bottleneck_2027: done algorithm=cpsat status=feasible phase=makespan R/T/C=(1000,50884,504132) elapsed=29.163s
+[benchmark] stress/bottleneck_2027: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2027: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2027: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2027: done algorithm=greedy seed=0 status=validated R/T/C=(1000,50893,503729) elapsed=0.008s
+[benchmark] stress/bottleneck_2027: done algorithm=lpt seed=0 status=validated R/T/C=(1000,50743,257501) elapsed=0.009s
+[benchmark] stress/bottleneck_2027: done algorithm=critical_path seed=0 status=validated R/T/C=(1000,50049,504563) elapsed=0.009s
+[benchmark] stress/bottleneck_2027: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2027: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2027: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2027: done algorithm=multistart seed=1 status=validated R/T/C=(1000,50893,355258) elapsed=29.901s
+[benchmark] stress/bottleneck_2027: done algorithm=multistart seed=2 status=validated R/T/C=(1000,50893,355258) elapsed=29.901s
+[benchmark] stress/bottleneck_2027: done algorithm=multistart seed=3 status=validated R/T/C=(1000,50893,355258) elapsed=29.901s
+[benchmark] stress/bottleneck_2027: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2027: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2027: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2027: done algorithm=sa seed=1 status=validated R/T/C=(1000,50893,354628) elapsed=29.901s
+[benchmark] stress/bottleneck_2027: done algorithm=sa seed=2 status=validated R/T/C=(1000,50840,380362) elapsed=29.901s
+[benchmark] stress/bottleneck_2027: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2027: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2027: done algorithm=sa seed=3 status=validated R/T/C=(1000,50893,355258) elapsed=29.901s
+[benchmark] stress/bottleneck_2027: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] stress/bottleneck_2027: done algorithm=alns seed=1 status=validated R/T/C=(1000,50831,393161) elapsed=29.901s
+[benchmark] stress/bottleneck_2027: done algorithm=alns seed=2 status=validated R/T/C=(1000,50893,355258) elapsed=29.901s
+[benchmark] stress/bottleneck_2027: done algorithm=alns seed=3 status=validated R/T/C=(1000,50888,371724) elapsed=29.901s
+[benchmark] stress/max_chain_2026: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] stress/max_chain_2026: done algorithm=cpsat status=optimal phase=cost R/T/C=(1000,503147,10287) elapsed=3.500s
+[benchmark] stress/max_chain_2026: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2026: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2026: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2026: done algorithm=lpt seed=0 status=validated R/T/C=(1000,503147,10287) elapsed=0.050s
+[benchmark] stress/max_chain_2026: done algorithm=greedy seed=0 status=validated R/T/C=(1000,503147,10287) elapsed=0.053s
+[benchmark] stress/max_chain_2026: done algorithm=critical_path seed=0 status=validated R/T/C=(1000,503147,10287) elapsed=0.050s
+[benchmark] stress/max_chain_2026: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2026: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2026: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2026: done algorithm=multistart seed=1 status=validated R/T/C=(1000,503147,10287) elapsed=29.902s
+[benchmark] stress/max_chain_2026: done algorithm=multistart seed=3 status=validated R/T/C=(1000,503147,10287) elapsed=29.901s
+[benchmark] stress/max_chain_2026: done algorithm=multistart seed=2 status=validated R/T/C=(1000,503147,10287) elapsed=29.902s
+[benchmark] stress/max_chain_2026: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2026: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2026: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2026: done algorithm=sa seed=2 status=validated R/T/C=(1000,503147,10287) elapsed=29.902s
+[benchmark] stress/max_chain_2026: done algorithm=sa seed=1 status=validated R/T/C=(1000,503147,10287) elapsed=29.902s
+[benchmark] stress/max_chain_2026: done algorithm=sa seed=3 status=validated R/T/C=(1000,503147,10287) elapsed=29.902s
+[benchmark] stress/max_chain_2026: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2026: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2026: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2026: done algorithm=alns seed=3 status=validated R/T/C=(1000,503147,10287) elapsed=29.902s
+[benchmark] stress/max_chain_2026: done algorithm=alns seed=1 status=validated R/T/C=(1000,503147,10287) elapsed=29.902s
+[benchmark] stress/max_chain_2026: done algorithm=alns seed=2 status=validated R/T/C=(1000,503147,10287) elapsed=29.902s
+[benchmark] stress/max_chain_2027: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] stress/max_chain_2027: done algorithm=cpsat status=optimal phase=cost R/T/C=(1000,505387,10902) elapsed=3.382s
+[benchmark] stress/max_chain_2027: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2027: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2027: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2027: done algorithm=greedy seed=0 status=validated R/T/C=(1000,505387,10902) elapsed=0.047s
+[benchmark] stress/max_chain_2027: done algorithm=lpt seed=0 status=validated R/T/C=(1000,505387,10902) elapsed=0.046s
+[benchmark] stress/max_chain_2027: done algorithm=critical_path seed=0 status=validated R/T/C=(1000,505387,10902) elapsed=0.046s
+[benchmark] stress/max_chain_2027: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2027: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2027: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2027: done algorithm=multistart seed=1 status=validated R/T/C=(1000,505387,10902) elapsed=29.902s
+[benchmark] stress/max_chain_2027: done algorithm=multistart seed=2 status=validated R/T/C=(1000,505387,10902) elapsed=29.902s
+[benchmark] stress/max_chain_2027: done algorithm=multistart seed=3 status=validated R/T/C=(1000,505387,10902) elapsed=29.903s
+[benchmark] stress/max_chain_2027: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2027: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2027: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2027: done algorithm=sa seed=1 status=validated R/T/C=(1000,505387,10902) elapsed=29.902s
+[benchmark] stress/max_chain_2027: done algorithm=sa seed=3 status=validated R/T/C=(1000,505387,10902) elapsed=29.901s
+[benchmark] stress/max_chain_2027: done algorithm=sa seed=2 status=validated R/T/C=(1000,505387,10902) elapsed=29.902s
+[benchmark] stress/max_chain_2027: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2027: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2027: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] stress/max_chain_2027: done algorithm=alns seed=1 status=validated R/T/C=(1000,505387,10902) elapsed=29.902s
+[benchmark] stress/max_chain_2027: done algorithm=alns seed=3 status=validated R/T/C=(1000,505387,10902) elapsed=29.902s
+[benchmark] stress/max_chain_2027: done algorithm=alns seed=2 status=validated R/T/C=(1000,505387,10902) elapsed=29.902s
+[benchmark] stress/max_dense_2026: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] stress/max_dense_2026: done algorithm=cpsat status=feasible phase=makespan R/T/C=(1000,4598,265780) elapsed=29.683s
+[benchmark] stress/max_dense_2026: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2026: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2026: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2026: done algorithm=greedy seed=0 status=validated R/T/C=(1000,4722,262926) elapsed=0.047s
+[benchmark] stress/max_dense_2026: done algorithm=lpt seed=0 status=validated R/T/C=(1000,4597,28643) elapsed=0.064s
+[benchmark] stress/max_dense_2026: done algorithm=critical_path seed=0 status=validated R/T/C=(1000,4260,75547) elapsed=0.064s
+[benchmark] stress/max_dense_2026: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2026: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2026: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2026: done algorithm=multistart seed=1 status=validated R/T/C=(1000,4260,25136) elapsed=29.902s
+[benchmark] stress/max_dense_2026: done algorithm=multistart seed=2 status=validated R/T/C=(1000,4260,25804) elapsed=29.902s
+[benchmark] stress/max_dense_2026: done algorithm=multistart seed=3 status=validated R/T/C=(1000,4260,23046) elapsed=29.904s
+[benchmark] stress/max_dense_2026: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2026: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2026: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2026: done algorithm=sa seed=2 status=validated R/T/C=(1000,4287,16843) elapsed=29.907s
+[benchmark] stress/max_dense_2026: done algorithm=sa seed=1 status=validated R/T/C=(1000,4279,18440) elapsed=29.907s
+[benchmark] stress/max_dense_2026: done algorithm=sa seed=3 status=validated R/T/C=(1000,4299,17370) elapsed=29.905s
+[benchmark] stress/max_dense_2026: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2026: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2026: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2026: done algorithm=alns seed=3 status=validated R/T/C=(1000,4260,22069) elapsed=29.904s
+[benchmark] stress/max_dense_2026: done algorithm=alns seed=1 status=validated R/T/C=(1000,4260,23793) elapsed=29.902s
+[benchmark] stress/max_dense_2026: done algorithm=alns seed=2 status=validated R/T/C=(1000,4288,21644) elapsed=29.902s
+[benchmark] stress/max_dense_2027: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] stress/max_dense_2027: done algorithm=cpsat status=feasible phase=makespan R/T/C=(1000,4170,278333) elapsed=29.705s
+[benchmark] stress/max_dense_2027: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2027: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2027: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2027: done algorithm=lpt seed=0 status=validated R/T/C=(1000,4438,27476) elapsed=0.048s
+[benchmark] stress/max_dense_2027: done algorithm=greedy seed=0 status=validated R/T/C=(1000,4228,272959) elapsed=0.049s
+[benchmark] stress/max_dense_2027: done algorithm=critical_path seed=0 status=validated R/T/C=(1000,4125,62374) elapsed=0.047s
+[benchmark] stress/max_dense_2027: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2027: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2027: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2027: done algorithm=multistart seed=1 status=validated R/T/C=(1000,4125,25610) elapsed=29.902s
+[benchmark] stress/max_dense_2027: done algorithm=multistart seed=3 status=validated R/T/C=(1000,4125,22805) elapsed=29.903s
+[benchmark] stress/max_dense_2027: done algorithm=multistart seed=2 status=validated R/T/C=(1000,4125,24295) elapsed=29.902s
+[benchmark] stress/max_dense_2027: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2027: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2027: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2027: done algorithm=sa seed=3 status=validated R/T/C=(1000,4172,16288) elapsed=29.903s
+[benchmark] stress/max_dense_2027: done algorithm=sa seed=2 status=validated R/T/C=(1000,4158,17249) elapsed=29.903s
+[benchmark] stress/max_dense_2027: done algorithm=sa seed=1 status=validated R/T/C=(1000,4172,21097) elapsed=29.904s
+[benchmark] stress/max_dense_2027: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2027: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2027: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] stress/max_dense_2027: done algorithm=alns seed=1 status=validated R/T/C=(1000,4129,21726) elapsed=29.903s
+[benchmark] stress/max_dense_2027: done algorithm=alns seed=2 status=validated R/T/C=(1000,4125,20904) elapsed=29.902s
+[benchmark] stress/max_dense_2027: done algorithm=alns seed=3 status=validated R/T/C=(1000,4125,20192) elapsed=29.903s
+[benchmark] stress/max_sparse_2026: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] stress/max_sparse_2026: done algorithm=cpsat status=optimal phase=cost R/T/C=(1000,5203,490383) elapsed=0.509s
+[benchmark] stress/max_sparse_2026: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2026: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2026: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2026: done algorithm=greedy seed=0 status=validated R/T/C=(1000,5696,490383) elapsed=0.005s
+[benchmark] stress/max_sparse_2026: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2026: done algorithm=lpt seed=0 status=validated R/T/C=(1000,6354,490383) elapsed=0.005s
+[benchmark] stress/max_sparse_2026: done algorithm=critical_path seed=0 status=validated R/T/C=(1000,5537,490383) elapsed=0.005s
+[benchmark] stress/max_sparse_2026: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2026: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2026: done algorithm=multistart seed=1 status=validated R/T/C=(1000,5213,490383) elapsed=29.901s
+[benchmark] stress/max_sparse_2026: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2026: done algorithm=multistart seed=2 status=validated R/T/C=(1000,5485,490383) elapsed=29.901s
+[benchmark] stress/max_sparse_2026: done algorithm=multistart seed=3 status=validated R/T/C=(1000,5298,490383) elapsed=29.901s
+[benchmark] stress/max_sparse_2026: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2026: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2026: done algorithm=sa seed=1 status=validated R/T/C=(1000,5261,490383) elapsed=29.901s
+[benchmark] stress/max_sparse_2026: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2026: done algorithm=sa seed=2 status=validated R/T/C=(1000,5203,490383) elapsed=29.902s
+[benchmark] stress/max_sparse_2026: done algorithm=sa seed=3 status=validated R/T/C=(1000,5203,490383) elapsed=29.902s
+[benchmark] stress/max_sparse_2026: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2026: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2026: done algorithm=alns seed=1 status=validated R/T/C=(1000,5203,490383) elapsed=29.901s
+[benchmark] stress/max_sparse_2026: done algorithm=alns seed=2 status=validated R/T/C=(1000,5203,490383) elapsed=29.901s
+[benchmark] stress/max_sparse_2026: done algorithm=alns seed=3 status=validated R/T/C=(1000,5203,490383) elapsed=29.901s
+[benchmark] stress/max_sparse_2027: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] stress/max_sparse_2027: done algorithm=cpsat status=optimal phase=cost R/T/C=(1000,4839,512104) elapsed=0.513s
+[benchmark] stress/max_sparse_2027: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2027: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2027: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2027: done algorithm=greedy seed=0 status=validated R/T/C=(1000,6128,512104) elapsed=0.005s
+[benchmark] stress/max_sparse_2027: done algorithm=lpt seed=0 status=validated R/T/C=(1000,6427,512104) elapsed=0.005s
+[benchmark] stress/max_sparse_2027: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2027: done algorithm=critical_path seed=0 status=validated R/T/C=(1000,5312,512104) elapsed=0.005s
+[benchmark] stress/max_sparse_2027: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2027: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2027: done algorithm=multistart seed=1 status=validated R/T/C=(1000,5178,512104) elapsed=29.901s
+[benchmark] stress/max_sparse_2027: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2027: done algorithm=multistart seed=2 status=validated R/T/C=(1000,5157,512104) elapsed=29.901s
+[benchmark] stress/max_sparse_2027: done algorithm=multistart seed=3 status=validated R/T/C=(1000,5178,512104) elapsed=29.902s
+[benchmark] stress/max_sparse_2027: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2027: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2027: done algorithm=sa seed=1 status=validated R/T/C=(1000,4839,512104) elapsed=29.902s
+[benchmark] stress/max_sparse_2027: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2027: done algorithm=sa seed=2 status=validated R/T/C=(1000,4839,512104) elapsed=29.902s
+[benchmark] stress/max_sparse_2027: done algorithm=sa seed=3 status=validated R/T/C=(1000,4927,512104) elapsed=29.902s
+[benchmark] stress/max_sparse_2027: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2027: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] stress/max_sparse_2027: done algorithm=alns seed=1 status=validated R/T/C=(1000,4943,512104) elapsed=29.902s
+[benchmark] stress/max_sparse_2027: done algorithm=alns seed=2 status=validated R/T/C=(1000,4943,512104) elapsed=29.902s
+[benchmark] stress/max_sparse_2027: done algorithm=alns seed=3 status=validated R/T/C=(1000,4993,512104) elapsed=29.902s
+[benchmark] stress/scale200_2026: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] stress/scale200_2026: done algorithm=cpsat status=feasible phase=makespan R/T/C=(200,5776,98252) elapsed=29.099s
+[benchmark] stress/scale200_2026: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2026: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2026: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2026: done algorithm=greedy seed=0 status=validated R/T/C=(200,7801,88197) elapsed=0.005s
+[benchmark] stress/scale200_2026: done algorithm=lpt seed=0 status=validated R/T/C=(200,7664,28246) elapsed=0.005s
+[benchmark] stress/scale200_2026: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2026: done algorithm=critical_path seed=0 status=validated R/T/C=(200,5824,89979) elapsed=0.005s
+[benchmark] stress/scale200_2026: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2026: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2026: done algorithm=multistart seed=1 status=validated R/T/C=(200,6493,57515) elapsed=29.901s
+[benchmark] stress/scale200_2026: done algorithm=multistart seed=2 status=validated R/T/C=(200,6498,51085) elapsed=29.901s
+[benchmark] stress/scale200_2026: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2026: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2026: done algorithm=multistart seed=3 status=validated R/T/C=(200,6479,59717) elapsed=29.901s
+[benchmark] stress/scale200_2026: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2026: done algorithm=sa seed=1 status=validated R/T/C=(200,6033,61194) elapsed=29.902s
+[benchmark] stress/scale200_2026: done algorithm=sa seed=2 status=validated R/T/C=(200,6134,50159) elapsed=29.901s
+[benchmark] stress/scale200_2026: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2026: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2026: done algorithm=sa seed=3 status=validated R/T/C=(200,5973,63134) elapsed=29.902s
+[benchmark] stress/scale200_2026: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2026: done algorithm=alns seed=1 status=validated R/T/C=(200,6751,42374) elapsed=29.901s
+[benchmark] stress/scale200_2026: done algorithm=alns seed=2 status=validated R/T/C=(200,6621,32084) elapsed=29.901s
+[benchmark] stress/scale200_2026: done algorithm=alns seed=3 status=validated R/T/C=(200,6674,51018) elapsed=29.901s
+[benchmark] stress/scale200_2027: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] stress/scale200_2027: done algorithm=cpsat status=feasible phase=makespan R/T/C=(200,5312,92501) elapsed=29.099s
+[benchmark] stress/scale200_2027: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2027: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2027: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2027: done algorithm=greedy seed=0 status=validated R/T/C=(200,6459,89441) elapsed=0.006s
+[benchmark] stress/scale200_2027: done algorithm=lpt seed=0 status=validated R/T/C=(200,7045,30563) elapsed=0.006s
+[benchmark] stress/scale200_2027: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2027: done algorithm=critical_path seed=0 status=validated R/T/C=(200,5360,92849) elapsed=0.006s
+[benchmark] stress/scale200_2027: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2027: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2027: done algorithm=multistart seed=1 status=validated R/T/C=(200,5967,51784) elapsed=29.901s
+[benchmark] stress/scale200_2027: done algorithm=multistart seed=2 status=validated R/T/C=(200,5954,59953) elapsed=29.901s
+[benchmark] stress/scale200_2027: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2027: done algorithm=multistart seed=3 status=validated R/T/C=(200,5908,51695) elapsed=29.901s
+[benchmark] stress/scale200_2027: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2027: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2027: done algorithm=sa seed=1 status=validated R/T/C=(200,5558,58627) elapsed=29.901s
+[benchmark] stress/scale200_2027: done algorithm=sa seed=2 status=validated R/T/C=(200,5492,60815) elapsed=29.902s
+[benchmark] stress/scale200_2027: done algorithm=sa seed=3 status=validated R/T/C=(200,5542,58736) elapsed=29.902s
+[benchmark] stress/scale200_2027: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2027: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2027: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] stress/scale200_2027: done algorithm=alns seed=1 status=validated R/T/C=(200,6014,44748) elapsed=29.901s
+[benchmark] stress/scale200_2027: done algorithm=alns seed=2 status=validated R/T/C=(200,6037,67823) elapsed=29.901s
+[benchmark] stress/scale200_2027: done algorithm=alns seed=3 status=validated R/T/C=(200,6033,44075) elapsed=29.901s
+[benchmark] stress/scale500_2026: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] stress/scale500_2026: done algorithm=cpsat status=feasible phase=makespan R/T/C=(500,4249,199209) elapsed=29.167s
+[benchmark] stress/scale500_2026: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2026: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2026: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2026: done algorithm=greedy seed=0 status=validated R/T/C=(500,4896,196298) elapsed=0.008s
+[benchmark] stress/scale500_2026: done algorithm=lpt seed=0 status=validated R/T/C=(500,4931,46471) elapsed=0.008s
+[benchmark] stress/scale500_2026: done algorithm=critical_path seed=0 status=validated R/T/C=(500,3953,71157) elapsed=0.008s
+[benchmark] stress/scale500_2026: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2026: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2026: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2026: done algorithm=multistart seed=2 status=validated R/T/C=(500,4543,57247) elapsed=29.901s
+[benchmark] stress/scale500_2026: done algorithm=multistart seed=1 status=validated R/T/C=(500,4400,51894) elapsed=29.901s
+[benchmark] stress/scale500_2026: done algorithm=multistart seed=3 status=validated R/T/C=(500,4555,48529) elapsed=29.901s
+[benchmark] stress/scale500_2026: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2026: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2026: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2026: done algorithm=sa seed=2 status=validated R/T/C=(500,4383,43260) elapsed=29.903s
+[benchmark] stress/scale500_2026: done algorithm=sa seed=1 status=validated R/T/C=(500,4366,39611) elapsed=29.905s
+[benchmark] stress/scale500_2026: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2026: done algorithm=sa seed=3 status=validated R/T/C=(500,4383,45465) elapsed=29.907s
+[benchmark] stress/scale500_2026: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2026: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2026: done algorithm=alns seed=1 status=validated R/T/C=(500,4896,46900) elapsed=29.901s
+[benchmark] stress/scale500_2026: done algorithm=alns seed=2 status=validated R/T/C=(500,4783,44825) elapsed=29.901s
+[benchmark] stress/scale500_2026: done algorithm=alns seed=3 status=validated R/T/C=(500,4876,43278) elapsed=29.901s
+[benchmark] stress/scale500_2027: start algorithm=cpsat limit=30s memory=2048MiB workers=8
+[benchmark] stress/scale500_2027: done algorithm=cpsat status=feasible phase=cost R/T/C=(500,4877,27270) elapsed=29.217s
+[benchmark] stress/scale500_2027: start algorithm=greedy seed=0 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2027: start algorithm=lpt seed=0 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2027: start algorithm=critical_path seed=0 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2027: done algorithm=greedy seed=0 status=validated R/T/C=(500,5450,192226) elapsed=0.008s
+[benchmark] stress/scale500_2027: done algorithm=lpt seed=0 status=validated R/T/C=(500,5705,38923) elapsed=0.008s
+[benchmark] stress/scale500_2027: done algorithm=critical_path seed=0 status=validated R/T/C=(500,4877,63083) elapsed=0.008s
+[benchmark] stress/scale500_2027: start algorithm=multistart seed=3 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2027: start algorithm=multistart seed=1 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2027: start algorithm=multistart seed=2 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2027: done algorithm=multistart seed=3 status=validated R/T/C=(500,4877,40427) elapsed=29.901s
+[benchmark] stress/scale500_2027: done algorithm=multistart seed=1 status=validated R/T/C=(500,4877,40960) elapsed=29.901s
+[benchmark] stress/scale500_2027: done algorithm=multistart seed=2 status=validated R/T/C=(500,4877,39834) elapsed=29.901s
+[benchmark] stress/scale500_2027: start algorithm=sa seed=1 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2027: start algorithm=sa seed=2 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2027: start algorithm=sa seed=3 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2027: done algorithm=sa seed=1 status=validated R/T/C=(500,4877,34117) elapsed=29.904s
+[benchmark] stress/scale500_2027: done algorithm=sa seed=2 status=validated R/T/C=(500,4934,33733) elapsed=29.903s
+[benchmark] stress/scale500_2027: start algorithm=alns seed=1 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2027: done algorithm=sa seed=3 status=validated R/T/C=(500,4877,34177) elapsed=29.905s
+[benchmark] stress/scale500_2027: start algorithm=alns seed=2 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2027: start algorithm=alns seed=3 limit=30s memory=2048MiB
+[benchmark] stress/scale500_2027: done algorithm=alns seed=1 status=validated R/T/C=(500,4877,37572) elapsed=29.901s
+[benchmark] stress/scale500_2027: done algorithm=alns seed=2 status=validated R/T/C=(500,4911,40743) elapsed=29.901s
+[benchmark] stress/scale500_2027: done algorithm=alns seed=3 status=validated R/T/C=(500,5004,39546) elapsed=29.901s
+[benchmark] completed; results=/home/vansam/Documents/Planning-Optimization/Project-Assignment-Scheduling/tests/results

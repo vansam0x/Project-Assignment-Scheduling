@@ -1,6 +1,6 @@
 # Project Assignment and Scheduling
 
-So sánh mô hình MILP bằng OR-Tools/SCIP với ALNS và các heuristic trên cùng dữ liệu, từ test nhỏ đến giới hạn lớn của đề. Kết quả thực nghiệm được lưu dưới dạng CSV.
+So sánh mô hình CP-SAT (OR-Tools) với ALNS và các heuristic trên cùng dữ liệu, từ test nhỏ đến giới hạn lớn của đề. Kết quả thực nghiệm được lưu dưới dạng CSV.
 
 ## Cấu trúc thư mục
 
@@ -17,9 +17,9 @@ Project-Assignment-Scheduling/
 │   ├── heuristics/
 │   │   ├── main.cpp             # Greedy, LPT, Critical Path, multi-start, SA
 │   │   └── README.md
-│   └── milp/
-│       ├── solve.py             # OR-Tools/SCIP
-│       ├── model.md             # Phát biểu mô hình toán
+│   └── cpsat/
+│       ├── solve.py             # OR-Tools CP-SAT
+│       ├── model.md             # Phát biểu mô hình ràng buộc
 │       ├── requirements.txt
 │       └── README.md
 ├── tests/
@@ -43,9 +43,10 @@ cmake --build .build --parallel
 
 .build/alns 2000 1 < tests/data/small/sample.txt
 .build/heuristics sa 2000 1 < tests/data/small/sample.txt
+.venv/bin/python solutions/cpsat/solve.py < tests/data/small/sample.txt
 ```
 
-Các script benchmark và kiểm thử tự build target cần thiết qua CMake, không cần biên dịch thủ công. Phần MILP dùng Python và [các thư viện riêng](./solutions/milp/requirements.txt). Xem [hướng dẫn kiểm thử](./tests/README.md) để chạy bộ dữ liệu và lưu kết quả CSV.
+Các script benchmark và kiểm thử tự build target cần thiết qua CMake, không cần biên dịch thủ công. Phần CP-SAT dùng Python và [các thư viện riêng](./solutions/cpsat/requirements.txt). Xem [hướng dẫn kiểm thử](./tests/README.md) để chạy bộ dữ liệu và lưu kết quả CSV.
 
 ## Bài toán phân công và lập lịch dự án
 
@@ -156,8 +157,8 @@ Chỉ những cặp công việc–đội được liệt kê trong `K` dòng cu
 
 ## Mô hình và lời giải
 
-- [Phát biểu mô hình toán học MILP](./solutions/milp/model.md): biến, ràng buộc, mục tiêu và mối liên hệ với phương pháp đơn hình.
-- [Lời giải bằng OR-Tools/SCIP](./solutions/milp/README.md): hướng dẫn chạy và kết quả kiểm chứng.
+- [Phát biểu mô hình CP-SAT](./solutions/cpsat/model.md): tiền xử lý tiêu chí số công việc, khoảng tùy chọn, `NoOverlap` và hai pha tối ưu.
+- [Lời giải bằng OR-Tools CP-SAT](./solutions/cpsat/README.md): hướng dẫn chạy và tham số.
 - [ALNS bằng C++](./solutions/alns/README.md): thuật toán thích nghi destroy–repair và baseline tham lam.
 - [Các heuristic C++](./solutions/heuristics/README.md): greedy, LPT, Critical Path, multi-start và simulated annealing.
 - [Bộ test và bộ sinh dữ liệu](./tests/README.md): kiểm tra nghiệm và tái lập thực nghiệm.

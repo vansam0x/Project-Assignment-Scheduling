@@ -3,44 +3,33 @@
 using namespace std;
 using namespace scheduling;
 
-void checkpoint(const Schedule& schedule) {
-    if (!getenv("SCHEDULING_PROGRESS")) return;
-    cerr << "SCHEDULE_BEGIN\n";
-    schedule.write(cerr);
-    cerr << "SCHEDULE_END\n" << flush;
-}
-
 class AlnsSolver {
 public:
     AlnsSolver(const Problem& problem, unsigned seed, double seconds = 0)
         : problem_(problem), random_(seed), decoder_(problem, random_),
-          unassigned_(problem.jobCount, -1), seconds_(seconds),
-          started_(chrono::steady_clock::now()) {
-        if (const char* value = getenv("SCHEDULING_DEADLINE")) deadline_ = stod(value);
-    }
+          unassigned_(problem.jobCount, -1), clock_(seconds),
+          bound_(problem.makespanLowerBound()) {}
 
     Schedule alns(int iterations) {
         Schedule current = greedy();
         Schedule best = current;
+        improveCost(problem_, best);
         checkpoint(best);
         vector<double> weights(9, 1.0);
-        for (int iteration = 0; iteration < iterations && !current.order.empty() && !expired();
-             ++iteration) {
+        for (int iteration = 0;
+             iteration < iterations && !current.order.empty() && !clock_.expired(); ++iteration) {
             discrete_distribution<int> select(weights.begin(), weights.end());
             const int operation = select(random_);
             const int destroy = operation / 3;
             const auto repair = static_cast<RepairPolicy>(operation % 3);
             Schedule candidate = perturbAndRepair(current, destroy, repair);
             double reward = 0.1;
-            if (candidate.betterThan(best)) {
-                best = candidate;
-                checkpoint(best);
-                reward = 8.0;
-            }
+            if (updateBest(problem_, candidate, best)) reward = 8.0;
             if (candidate.betterThan(current)) {
                 current = candidate;
                 reward = max(reward, 4.0);
-            } else if (accept(candidate, current, best, iteration, iterations)) {
+            } else if (acceptWorse(candidate, current, best,
+                                   clock_.progress(iteration, iterations), bound_, random_)) {
                 current = candidate;
                 reward = max(reward, 1.0);
             }
@@ -54,40 +43,13 @@ private:
     mt19937 random_;
     ScheduleDecoder decoder_;
     vector<int> unassigned_;
-    double seconds_;
-    double deadline_ = 0;
-    chrono::steady_clock::time_point started_;
-
-    double elapsed() const {
-        return chrono::duration<double>(chrono::steady_clock::now() - started_).count();
-    }
-
-    bool expired() const {
-        if (deadline_ > 0) {
-            timespec now;
-            clock_gettime(CLOCK_MONOTONIC, &now);
-            if (now.tv_sec + now.tv_nsec * 1e-9 >= deadline_) return true;
-        }
-        return seconds_ > 0 && elapsed() >= seconds_;
-    }
+    SearchClock clock_;
+    Time bound_;
 
     Schedule greedy() {
         return decoder_.decode(problem_.topologicalOrder, unassigned_);
     }
 
-    bool accept(const Schedule& candidate, const Schedule& current, const Schedule& best,
-                int iteration, int iterations) {
-        const double progress = seconds_ > 0 ? min(1.0, elapsed() / seconds_)
-                                            : double(iteration) / max(1, iterations);
-        const double temperature = max(0.01, best.makespan * 0.05 * (1.0 - progress));
-        double delta = double(candidate.makespan) - double(current.makespan);
-        if (delta == 0) {
-            delta = (double(candidate.cost) - double(current.cost)) /
-                    max(1.0, abs(double(current.cost)));
-        }
-        return uniform_real_distribution<double>(0, 1)(random_) <
-               exp(-max(0.0, delta) / temperature);
-    }
 
     Cost assignmentCost(const Schedule& schedule, int job) const {
         Cost cost = numeric_limits<Cost>::max();

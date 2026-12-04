@@ -2,7 +2,7 @@
 import csv
 from collections import defaultdict
 
-ALGORITHMS = ('milp', 'greedy', 'lpt', 'critical_path', 'multistart', 'sa', 'alns')
+ALGORITHMS = ('cpsat', 'greedy', 'lpt', 'critical_path', 'multistart', 'sa', 'alns')
 
 
 def write_csv(path, fields, rows):
@@ -55,13 +55,13 @@ def save_reports(directory, rows):
             result[prefix + 'best_hits'] = sum(objective(row) == value for row in valid)
             for key, number in zip(('R', 'T', 'C'), value):
                 result[prefix + key] = number
-            if algorithm == 'milp':
-                result['milp_proof'] = 'optimal' if best['status'] == 'optimal' else 'not_proven'
+            if algorithm == 'cpsat':
+                result['cpsat_proof'] = 'optimal' if best['status'] == 'optimal' else 'not_proven'
         if best_by_algorithm:
             best_value = min(best_by_algorithm.values(), key=rank)
             result['best_algorithms'] = '|'.join(a for a, v in best_by_algorithm.items() if v == best_value)
         comparison.append(result)
-    fields = ['suite', 'instance', 'n', 'q', 'm', 'k', 'best_algorithms', 'milp_proof']
+    fields = ['suite', 'instance', 'n', 'q', 'm', 'k', 'best_algorithms', 'cpsat_proof']
     fields += [a + '_' + key for a in ALGORITHMS for key in
                ('result', 'R', 'T', 'C', 'status', 'runs', 'valid_runs', 'best_seed', 'best_hits')]
     write_csv(directory / 'comparison.csv', fields, comparison)

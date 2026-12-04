@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from paths import PROJECT_ROOT, SMALL_DATA
 from check import read_instance, validate
 from build_cpp import build_cpp
-from compare_heuristics import COMPARISON_ALGORITHMS
+from benchmark import COMPARISON_ALGORITHMS
 
 ROOT = PROJECT_ROOT
 
