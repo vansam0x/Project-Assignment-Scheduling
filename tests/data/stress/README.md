@@ -26,13 +26,13 @@ Từ thư mục gốc:
 
 `tests/scripts/generate.py` mặc định sinh cả bộ nhỏ và stress (`--suite all`); dùng `--suite small` để chỉ sinh bộ nhỏ. Sinh lại ghi đè dữ liệu do bộ sinh quản lý, không sửa mẫu đề.
 
-Benchmark kiểm tra hash và các cận dữ liệu, rồi chạy CP-SAT, greedy, LPT, critical path, multistart, SA và ALNS trên cả 12 instance. Không bỏ test theo số biến dự kiến; mọi nghiệm đều được kiểm tra độc lập.
+Benchmark kiểm tra hash và các cận dữ liệu, rồi chạy CP-SAT, greedy, SA, ALNS và Tabu trên cả 12 instance. Không bỏ test theo số biến dự kiến; mọi nghiệm đều được kiểm tra độc lập.
 
 Ngân sách chung cho mỗi thuật toán và mỗi seed trên Linux:
 
 - `--time-limit 30`: tổng 30 giây cho tiến trình, gồm khởi động, đọc dữ liệu, dựng mô hình và giải. CP-SAT dùng thời gian còn lại cho hai pha; các phương pháp tìm kiếm lặp tới hạn, có chừa thời gian xuất nghiệm. Các phương pháp dựng lịch được phép kết thúc sớm.
 - `--memory-mb 2048`: tối đa 2048 MiB không gian địa chỉ (`RLIMIT_AS`), áp dụng trước khi khởi động mọi tiến trình con; không phải RSS.
-- `--seeds 1 2 3`: ba lượt độc lập cho ALNS, SA và multistart. Các phương pháp tất định chỉ chạy một lần.
+- `--seeds 1 2 3`: ba lượt độc lập cho ALNS, SA và Tabu. Greedy tất định nên chỉ chạy một lần.
 
 Các lượt chạy tuần tự để không cộng dồn bộ nhớ. Ví dụ muốn tăng ngân sách, sửa thành `--time-limit 60 --memory-mb 4096` trong cùng lệnh. Biên dịch và kiểm tra nghiệm không nằm trong ngân sách thuật toán.
 

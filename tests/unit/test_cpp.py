@@ -66,9 +66,34 @@ class CppHeuristicTests(unittest.TestCase):
         self.assertIn('Unknown algorithm: alns', result.stderr)
         self.assertEqual(result.stdout, '')
 
+    def test_search_starts_from_critical_path_when_better(self):
+        # On large_0 the critical-path priority schedule is shorter than greedy, so SA, ALNS
+        # and tabu search must already beat greedy with zero search iterations.
+        path = SMALL_DATA / 'large_0.txt'
+        raw, data = path.read_text(), read_instance(path)
+
+        def makespan(algorithm):
+            output = subprocess.run(self.command(algorithm, 0), input=raw, text=True,
+                                    capture_output=True, check=True).stdout
+            return validate(data, output)[1]
+
+        greedy = makespan('greedy')
+        for algorithm in ('sa', 'alns', 'tabu'):
+            with self.subTest(algorithm=algorithm):
+                self.assertLess(makespan(algorithm), greedy)
+
+    def test_removed_algorithms_are_rejected(self):
+        raw = (SMALL_DATA / 'sample.txt').read_text()
+        for algorithm in ('lpt', 'critical_path', 'multistart'):
+            with self.subTest(algorithm=algorithm):
+                result = subprocess.run([str(self.binary), algorithm], input=raw,
+                                        text=True, capture_output=True)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn('Unknown algorithm', result.stderr)
+
     def test_seed_reproducibility(self):
         raw = (SMALL_DATA / 'medium_0.txt').read_text()
-        for algorithm in ('multistart', 'sa', 'alns'):
+        for algorithm in ('sa', 'alns', 'tabu'):
             with self.subTest(algorithm=algorithm):
                 command = self.command(algorithm, 200, 9)
                 first = subprocess.run(command, input=raw, text=True, capture_output=True, check=True)

@@ -12,10 +12,8 @@ public:
 
     Schedule solve(const string& algorithm, int iterations) {
         if (algorithm == "greedy") return greedy();
-        if (algorithm == "lpt") return priority(false);
-        if (algorithm == "critical_path") return priority(true);
-        if (algorithm == "multistart") return multiStart(iterations);
         if (algorithm == "sa") return anneal(iterations);
+        if (algorithm == "tabu") return tabu(iterations);
         throw runtime_error("Unknown algorithm: " + algorithm);
     }
 
@@ -23,68 +21,94 @@ public:
         return decoder_.decode(problem_.topologicalOrder, unassigned_);
     }
 
-    Schedule priority(bool criticalPath) {
-        vector<int> order = problem_.topologicalOrder;
-        vector<Time> priority(problem_.jobCount, 0);
-        for (auto it = order.rbegin(); it != order.rend(); ++it) {
-            const int job = *it;
-            priority[job] = problem_.duration[job];
-            if (criticalPath) {
-                Time longestSuccessor = 0;
-                for (int successor : problem_.successors[job]) {
-                    if (problem_.eligible[successor]) {
-                        longestSuccessor = max(longestSuccessor, priority[successor]);
-                    }
-                }
-                priority[job] += longestSuccessor;
-            }
-        }
-        stable_sort(order.begin(), order.end(), [&](int a, int b) {
-            return priority[a] > priority[b];
-        });
-        Schedule schedule = decoder_.decode(order, unassigned_);
-        improveCost(problem_, schedule);
-        return schedule;
-    }
-
-    Schedule multiStart(int iterations) {
-        Schedule best = greedy();
-        improveCost(problem_, best);
-        checkpoint(best);
-        vector<int> order = problem_.topologicalOrder;
-        for (int iteration = 0; iteration < iterations && !order.empty() && !clock_.expired();
-             ++iteration) {
-            shuffle(order.begin(), order.end(), random_);
-            const auto policy = iteration % 3 == 0 ? RepairPolicy::RandomizedFinish
-                                                   : RepairPolicy::EarliestFinish;
-            Schedule candidate = decoder_.decode(order, unassigned_, policy);
-            updateBest(problem_, candidate, best);
-        }
-        return best;
-    }
-
     Schedule anneal(int iterations) {
-        Schedule current = greedy();
+        Schedule current = initialSchedule(problem_, decoder_);
         Schedule best = current;
         improveCost(problem_, best);
         checkpoint(best);
         for (int iteration = 0;
              iteration < iterations && !current.order.empty() && !clock_.expired(); ++iteration) {
-            vector<int> order = current.order;
-            vector<int> preferred = current.team;
-            const auto a = random_() % order.size();
-            const auto b = random_() % order.size();
-            swap(order[a], order[b]);
-            preferred[order[a]] = -1;
-            preferred[order[b]] = -1;
-            const auto policy = static_cast<RepairPolicy>(random_() % 3);
-            Schedule candidate = decoder_.decode(order, preferred, policy);
+            // Same neighborhood as tabu search, one random move per step: mostly critical
+            // moves for the makespan, sometimes a cheaper-team move for the cost.
+            Move step;
+            const bool costStep = random_() % 4 == 0;
+            if (!(costStep ? cheaperTeamMove(problem_, current, random_, step)
+                           : randomCriticalMove(problem_, current, random_, step)) &&
+                !(costStep ? randomCriticalMove(problem_, current, random_, step)
+                           : cheaperTeamMove(problem_, current, random_, step))) {
+                continue;
+            }
+            Schedule candidate = applyMove(decoder_, current, step);
             updateBest(problem_, candidate, best);
             if (candidate.betterThan(current) ||
                 acceptWorse(candidate, current, best, clock_.progress(iteration, iterations),
                             bound_, random_)) {
                 current = move(candidate);
             }
+        }
+        return best;
+    }
+
+    // Tabu search on the critical chain. Moves: give a critical job another team, or swap the
+    // priority of two consecutive critical jobs on the same team, plus a few moves of random
+    // jobs to cheaper teams for the cost objective. Each iteration decodes a
+    // random sample of moves and takes the best admissible one, even if it is worse. Moved jobs
+    // stay tabu for a random tenure unless the move beats the best schedule (aspiration).
+    // After `stallLimit` iterations without a new best, restart from the best with a small
+    // random team perturbation.
+    Schedule tabu(int iterations) {
+        constexpr int sampleSize = 24, costSamples = 8, stallLimit = 100;
+        Schedule current = initialSchedule(problem_, decoder_);
+        Schedule bestRaw = current;  // unpolished, used for aspiration and restarts
+        Schedule best = current;
+        improveCost(problem_, best);
+        checkpoint(best);
+        vector<int> tabuUntil(problem_.jobCount, -1);
+        int lastImprovement = 0;
+        for (int iteration = 0;
+             iteration < iterations && !current.order.empty() && !clock_.expired(); ++iteration) {
+            if (iteration - lastImprovement > stallLimit) {
+                current = perturb(bestRaw);
+                lastImprovement = iteration;
+                continue;
+            }
+            vector<Move> moves = criticalMoves(problem_, current, random_);
+            shuffle(moves.begin(), moves.end(), random_);
+            if (moves.size() > sampleSize) moves.resize(sampleSize);
+            for (int i = 0; i < costSamples; ++i) {
+                Move cheaper;
+                if (cheaperTeamMove(problem_, current, random_, cheaper)) moves.push_back(cheaper);
+            }
+            if (moves.empty()) {
+                current = perturb(bestRaw);
+                continue;
+            }
+            Schedule chosen;
+            Move chosenMove{};
+            bool found = false, chosenTabu = true;
+            for (const auto& candidateMove : moves) {
+                Schedule candidate = applyMove(decoder_, current, candidateMove);
+                const bool isTabu = tabuUntil[candidateMove.job] > iteration ||
+                                    (candidateMove.swap && tabuUntil[candidateMove.other] > iteration);
+                const bool admissible = !isTabu || candidate.betterThan(bestRaw);
+                // Prefer admissible moves; among the same admissibility, the better schedule.
+                if (!found || (admissible && chosenTabu) ||
+                    (admissible == !chosenTabu && candidate.betterThan(chosen))) {
+                    chosen = move(candidate);
+                    chosenMove = candidateMove;
+                    chosenTabu = !admissible;
+                    found = true;
+                }
+            }
+            const int tenure = 5 + static_cast<int>(random_() % 10);
+            tabuUntil[chosenMove.job] = iteration + tenure;
+            if (chosenMove.swap) tabuUntil[chosenMove.other] = iteration + tenure;
+            current = move(chosen);
+            if (current.betterThan(bestRaw)) {
+                bestRaw = current;
+                lastImprovement = iteration;
+            }
+            if (updateBest(problem_, current, best)) lastImprovement = iteration;
         }
         return best;
     }
@@ -97,7 +121,17 @@ private:
     SearchClock clock_;
     Time bound_;
 
-
+    // Give two to four random jobs a random eligible team and re-decode.
+    Schedule perturb(const Schedule& schedule) {
+        vector<int> preferred = schedule.team;
+        const int changes = 2 + static_cast<int>(random_() % 3);
+        for (int i = 0; i < changes; ++i) {
+            const int job = schedule.order[random_() % schedule.order.size()];
+            const auto& options = problem_.options[job];
+            preferred[job] = options[random_() % options.size()].team;
+        }
+        return decoder_.decode(schedule.order, preferred);
+    }
 };
 
 int main(int argc, char** argv) {

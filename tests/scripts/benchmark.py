@@ -17,8 +17,8 @@ from resource_limits import limit_memory
 from reports import save_reports, write_csv
 
 
-COMPARISON_ALGORITHMS = ('greedy', 'lpt', 'critical_path', 'multistart', 'sa', 'alns')
-RANDOMIZED = ('multistart', 'sa', 'alns')
+COMPARISON_ALGORITHMS = ('greedy', 'sa', 'alns', 'tabu')
+RANDOMIZED = ('sa', 'alns', 'tabu')
 
 
 def log(message):
