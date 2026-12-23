@@ -2,7 +2,7 @@
 import csv
 from collections import defaultdict
 
-ALGORITHMS = ('cpsat', 'greedy', 'lpt', 'critical_path', 'multistart', 'sa', 'alns')
+ALGORITHMS = ('cpsat', 'greedy', 'sa', 'alns', 'tabu')
 
 
 def write_csv(path, fields, rows):

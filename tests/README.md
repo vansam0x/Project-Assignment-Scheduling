@@ -82,7 +82,7 @@ Mọi thuật toán mặc định có tổng 30 giây và 2048 MiB không gian �
 
 Các cột `count_optimal`, `makespan_optimal`, `cost_optimal` ghi mục tiêu nào đã được chứng minh. `phase` là pha dừng; `objective_value`, `best_bound`, `relative_gap` thuộc riêng pha đó. Gap được tính bằng `abs(objective_value - best_bound) / max(1, abs(objective_value))`; không phải gap chung cho cả ba mục tiêu. Giá trị trống nghĩa là không có cận/gap dùng được.
 
-[benchmark.py](./scripts/benchmark.py) là bộ chạy duy nhất; mọi thuật toán dùng cùng tham số `--time-limit`/`--memory-mb`. Chỉ cần chạy một lệnh. Mỗi seed là một lượt độc lập, có toàn bộ ngân sách; mặc định seed 1/2/3 cho ALNS, SA và multistart, thuật toán tất định chạy một lần. Các thuật toán tìm kiếm chạy theo thời gian, không giới hạn số vòng. Chạy theo thời gian có thể cho kết quả khác nhau dù cùng seed do tốc độ máy.
+[benchmark.py](./scripts/benchmark.py) là bộ chạy duy nhất; mọi thuật toán dùng cùng tham số `--time-limit`/`--memory-mb`. Chỉ cần chạy một lệnh. Mỗi seed là một lượt độc lập, có toàn bộ ngân sách; mặc định seed 1/2/3 cho ALNS, SA và Tabu, greedy tất định chạy một lần. Các thuật toán tìm kiếm chạy theo thời gian, không giới hạn số vòng. Chạy theo thời gian có thể cho kết quả khác nhau dù cùng seed do tốc độ máy.
 
 Kết quả cũ không được giữ tự động; nếu cần lưu, hãy sao chép cả thư mục [results/](./results/) trước lần chạy tiếp theo. Xem [hướng dẫn kết quả](./results/README.md) để chọn bảng cần đọc.
 

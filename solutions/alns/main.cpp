@@ -11,7 +11,7 @@ public:
           bound_(problem.makespanLowerBound()) {}
 
     Schedule alns(int iterations) {
-        Schedule current = greedy();
+        Schedule current = initialSchedule(problem_, decoder_);
         Schedule best = current;
         improveCost(problem_, best);
         checkpoint(best);
@@ -46,11 +46,6 @@ private:
     SearchClock clock_;
     Time bound_;
 
-    Schedule greedy() {
-        return decoder_.decode(problem_.topologicalOrder, unassigned_);
-    }
-
-
     Cost assignmentCost(const Schedule& schedule, int job) const {
         Cost cost = numeric_limits<Cost>::max();
         for (const auto& option : problem_.options[job]) {
@@ -64,18 +59,33 @@ private:
         if (destroy == 0) {
             shuffle(removed.begin(), removed.end(), random_);
         } else if (destroy == 1) {
+            // Critical jobs first (they set the makespan), then the latest-finishing jobs.
+            auto chain = criticalChain(problem_, current, random_).jobs;
+            shuffle(chain.begin(), chain.end(), random_);
+            vector<bool> critical(problem_.jobCount, false);
+            for (int job : chain) critical[job] = true;
             stable_sort(removed.begin(), removed.end(), [&](int a, int b) {
+                if (critical[a] != critical[b]) return bool(critical[a]);
                 return current.start[a] + problem_.duration[a] >
                        current.start[b] + problem_.duration[b];
+            });
+            stable_sort(removed.begin(), removed.begin() + chain.size(), [&](int a, int b) {
+                return find(chain.begin(), chain.end(), a) < find(chain.begin(), chain.end(), b);
             });
         } else {
             stable_sort(removed.begin(), removed.end(), [&](int a, int b) {
                 return assignmentCost(current, a) > assignmentCost(current, b);
             });
         }
-        const double fraction = 0.1 + 0.4 * (random_() % 1000) / 999.0;
+        // Small neighborhoods: remove 2-15% of the jobs, then reinsert each one near its old
+        // priority position so the rest of the order keeps its structure.
+        const double fraction = 0.02 + 0.13 * (random_() % 1000) / 999.0;
         const int count = max(1, static_cast<int>(current.order.size() * fraction));
         removed.resize(count);
+        vector<int> position(problem_.jobCount, 0);
+        for (int index = 0; index < static_cast<int>(current.order.size()); ++index) {
+            position[current.order[index]] = index;
+        }
         vector<bool> erased(problem_.jobCount, false);
         vector<int> preferred = current.team;
         vector<int> order;
@@ -86,9 +96,12 @@ private:
         for (int job : current.order) {
             if (!erased[job]) order.push_back(job);
         }
-        shuffle(removed.begin(), removed.end(), random_);
+        sort(removed.begin(), removed.end(), [&](int a, int b) { return position[a] < position[b]; });
+        const int window = max(2, count);
         for (int job : removed) {
-            order.insert(order.begin() + random_() % (order.size() + 1), job);
+            const int shift = static_cast<int>(random_() % (2 * window + 1)) - window;
+            const int target = clamp(position[job] + shift, 0, static_cast<int>(order.size()));
+            order.insert(order.begin() + target, job);
         }
         return decoder_.decode(order, preferred, repair);
     }

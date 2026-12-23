@@ -16,12 +16,14 @@ Nghiệm lưu thứ tự công việc và đội được chọn. Bộ giải m�
 
 ## Destroy, repair và thích nghi
 
-Mỗi vòng lặp xóa 10–50% công việc khỏi thứ tự ưu tiên và bỏ lựa chọn đội của chúng; các công việc giữ lại giữ thứ tự tương đối và đội. Công việc bị xóa được chèn lại vào các vị trí ngẫu nhiên; bộ giải mã luôn khôi phục thứ tự hợp lệ theo tiền nhiệm.
+Mỗi vòng lặp xóa 2–15% công việc khỏi thứ tự ưu tiên và bỏ lựa chọn đội của chúng; các công việc giữ lại giữ thứ tự tương đối và đội. Mỗi công việc bị xóa được chèn lại gần vị trí cũ, lệch ngẫu nhiên tối đa bằng số việc bị xóa (ít nhất 2 vị trí), để phần còn lại của thứ tự giữ nguyên cấu trúc; bộ giải mã luôn khôi phục thứ tự hợp lệ theo tiền nhiệm.
+
+Phiên bản trước xóa 10–50% và chèn vào vị trí ngẫu nhiên bất kỳ. Khi xuất phát từ lịch đường găng, phiên bản đó không cải thiện được makespan trên `bottleneck`, `scale200`, `scale500_2026`: lịch tốt bị phá quá nhiều mỗi vòng. Cách xóa ít và chèn tại chỗ cho chi phí thấp hơn rõ rệt trên `max_dense` và `scale500`, makespan tốt hơn trên `large_0`.
 
 Ba toán tử destroy:
 
 1. Chọn ngẫu nhiên.
-2. Ưu tiên công việc kết thúc muộn (không phải phép xác định đường găng đầy đủ).
+2. Ưu tiên các công việc trên một đường găng của lịch hiện tại (cùng cách xác định như [Tabu search](../heuristics/README.md#tabu-search)); nếu đường găng ngắn hơn số việc cần xóa, lấy thêm các công việc kết thúc muộn nhất.
 3. Ưu tiên công việc có chi phí phân công cao.
 
 Ba chính sách repair cho các công việc bị xóa:
@@ -45,7 +47,7 @@ cmake -S . -B .build -DCMAKE_BUILD_TYPE=Release
 cmake --build .build --target alns --parallel
 # Tham số lần lượt: số vòng lặp và seed
 .build/alns 2000 1 < tests/data/small/sample.txt
-# Baseline tham lam, không chạy ALNS
+# Chỉ nghiệm khởi đầu (tốt hơn trong greedy và lịch đường găng, đã polish), không chạy ALNS
 .build/alns 0 0 < tests/data/small/sample.txt
 ```
 

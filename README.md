@@ -15,7 +15,7 @@ Project-Assignment-Scheduling/
 │   │   ├── main.cpp             # Thuật toán ALNS
 │   │   └── README.md
 │   ├── heuristics/
-│   │   ├── main.cpp             # Greedy, LPT, Critical Path, multi-start, SA
+│   │   ├── main.cpp             # Greedy (mốc so sánh), SA, Tabu search
 │   │   └── README.md
 │   └── cpsat/
 │       ├── solve.py             # OR-Tools CP-SAT
@@ -159,8 +159,8 @@ Chỉ những cặp công việc–đội được liệt kê trong `K` dòng cu
 
 - [Phát biểu mô hình CP-SAT](./solutions/cpsat/model.md): tiền xử lý tiêu chí số công việc, khoảng tùy chọn, `NoOverlap` và hai pha tối ưu.
 - [Lời giải bằng OR-Tools CP-SAT](./solutions/cpsat/README.md): hướng dẫn chạy và tham số.
-- [ALNS bằng C++](./solutions/alns/README.md): thuật toán thích nghi destroy–repair và baseline tham lam.
-- [Các heuristic C++](./solutions/heuristics/README.md): greedy, LPT, Critical Path, multi-start và simulated annealing.
+- [ALNS bằng C++](./solutions/alns/README.md): thuật toán thích nghi destroy–repair.
+- [Các heuristic C++](./solutions/heuristics/README.md): greedy (mốc so sánh), simulated annealing và tabu search trên đường găng; SA, ALNS và Tabu khởi đầu từ lịch tốt hơn giữa greedy và lịch đường găng.
 - [Bộ test và bộ sinh dữ liệu](./tests/README.md): kiểm tra nghiệm và tái lập thực nghiệm.
 - [Hướng dẫn đọc bảng so sánh và kết quả CSV](./tests/README.md#file-kết-quả).
 - [Thư mục kết quả](./tests/results/): luôn chứa kết quả của lần chạy gần nhất.

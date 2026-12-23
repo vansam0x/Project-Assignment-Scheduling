@@ -272,6 +272,162 @@ private:
 };
 
 
+// Priority order by remaining path length: b_i = d_i + max over eligible successors of b_j.
+inline vector<int> criticalPathOrder(const Problem& problem) {
+    vector<int> order = problem.topologicalOrder;
+    vector<Time> remaining(problem.jobCount, 0);
+    for (auto it = order.rbegin(); it != order.rend(); ++it) {
+        Time longestSuccessor = 0;
+        for (int successor : problem.successors[*it]) {
+            if (problem.eligible[successor]) {
+                longestSuccessor = max(longestSuccessor, remaining[successor]);
+            }
+        }
+        remaining[*it] = problem.duration[*it] + longestSuccessor;
+    }
+    stable_sort(order.begin(), order.end(),
+                [&](int a, int b) { return remaining[a] > remaining[b]; });
+    return order;
+}
+
+// One critical chain of a decoded schedule, in time order. It starts at a job whose start is
+// set by a team release or an idle gap and ends at a job finishing at the makespan; each link
+// is tight (the previous job finishes exactly when the next starts). `teamLink[i]` is true
+// when jobs[i - 1] is the previous job on the same team as jobs[i], i.e. a swappable pair.
+// Ties between tight links and between jobs ending at the makespan are broken at random.
+struct CriticalChain {
+    vector<int> jobs;
+    vector<bool> teamLink;
+};
+
+inline CriticalChain criticalChain(const Problem& problem, const Schedule& schedule,
+                                   mt19937& random) {
+    CriticalChain chain;
+    if (schedule.order.empty()) return chain;
+    const int n = problem.jobCount;
+    auto finish = [&](int job) { return schedule.start[job] + problem.duration[job]; };
+    vector<vector<int>> onTeam(problem.teamCount);
+    for (int job : schedule.order) onTeam[schedule.team[job]].push_back(job);
+    vector<int> teamPrevious(n, -1);
+    for (auto& jobs : onTeam) {
+        sort(jobs.begin(), jobs.end(),
+             [&](int a, int b) { return schedule.start[a] < schedule.start[b]; });
+        for (size_t i = 1; i < jobs.size(); ++i) teamPrevious[jobs[i]] = jobs[i - 1];
+    }
+    vector<int> last;
+    for (int job : schedule.order) {
+        if (finish(job) == schedule.makespan) last.push_back(job);
+    }
+    int job = last[random() % last.size()];
+    vector<pair<int, bool>> reversed;  // (job, linked to its chain predecessor by team)
+    while (true) {
+        vector<pair<int, bool>> links;
+        for (int predecessor : problem.predecessors[job]) {
+            if (finish(predecessor) == schedule.start[job]) links.push_back({predecessor, false});
+        }
+        const int previous = teamPrevious[job];
+        if (previous >= 0 && finish(previous) == schedule.start[job]) links.push_back({previous, true});
+        if (links.empty()) {
+            reversed.push_back({job, false});
+            break;
+        }
+        const auto link = links[random() % links.size()];
+        reversed.push_back({job, link.second});
+        job = link.first;
+    }
+    for (auto it = reversed.rbegin(); it != reversed.rend(); ++it) {
+        chain.jobs.push_back(it->first);
+        chain.teamLink.push_back(it->second);
+    }
+    return chain;
+}
+
+// A local move on a decoded schedule: give `job` the team `other`, or (swap) exchange the
+// priorities of `job` and `other` in the decode order. Other jobs keep their team.
+struct Move {
+    int job, other;
+    bool swap;
+};
+
+inline Schedule applyMove(ScheduleDecoder& decoder, const Schedule& schedule, const Move& move) {
+    vector<int> order = schedule.order;
+    vector<int> preferred = schedule.team;
+    if (move.swap) {
+        iter_swap(find(order.begin(), order.end(), move.job),
+                  find(order.begin(), order.end(), move.other));
+    } else {
+        preferred[move.job] = move.other;
+    }
+    return decoder.decode(order, preferred);
+}
+
+// All critical moves of one critical chain: each critical job to each other team, and each
+// pair of consecutive critical jobs on the same team swapped.
+inline vector<Move> criticalMoves(const Problem& problem, const Schedule& schedule,
+                                  mt19937& random) {
+    const auto chain = criticalChain(problem, schedule, random);
+    vector<Move> moves;
+    for (size_t i = 0; i < chain.jobs.size(); ++i) {
+        const int job = chain.jobs[i];
+        for (const auto& option : problem.options[job]) {
+            if (option.team != schedule.team[job]) moves.push_back({job, option.team, false});
+        }
+        if (chain.teamLink[i]) moves.push_back({chain.jobs[i - 1], job, true});
+    }
+    return moves;
+}
+
+// One random critical move without listing them all: a random critical job, then either a
+// swap with its same-team chain predecessor or a random other team. False if none exists.
+inline bool randomCriticalMove(const Problem& problem, const Schedule& schedule,
+                               mt19937& random, Move& move) {
+    const auto chain = criticalChain(problem, schedule, random);
+    for (int attempt = 0; attempt < 4 && !chain.jobs.empty(); ++attempt) {
+        const size_t i = random() % chain.jobs.size();
+        const int job = chain.jobs[i];
+        const int teams = static_cast<int>(problem.options[job].size()) - 1;
+        const int choices = teams + (chain.teamLink[i] ? 1 : 0);
+        if (choices == 0) continue;
+        const int pick = static_cast<int>(random() % choices);
+        if (pick == teams) {
+            move = {chain.jobs[i - 1], job, true};
+            return true;
+        }
+        int seen = 0;
+        for (const auto& option : problem.options[job]) {
+            if (option.team == schedule.team[job]) continue;
+            if (seen++ == pick) {
+                move = {job, option.team, false};
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+// A random job (critical or not) to a random strictly cheaper team. False if the sampled job
+// already has its cheapest team. Matters once the makespan cannot drop further.
+inline bool cheaperTeamMove(const Problem& problem, const Schedule& schedule, mt19937& random,
+                            Move& move) {
+    const int job = schedule.order[random() % schedule.order.size()];
+    const auto& options = problem.options[job];  // sorted by cost
+    const Cost cost = problem.optionCost(job, schedule.team[job]);
+    int cheaper = 0;
+    while (cheaper < static_cast<int>(options.size()) && options[cheaper].cost < cost) ++cheaper;
+    if (cheaper == 0) return false;
+    move = {job, options[random() % cheaper].team, false};
+    return true;
+}
+
+// Starting point for SA and ALNS: the better of the greedy schedule (topological order) and
+// the critical-path priority schedule, both decoded with earliest-finish team choice.
+inline Schedule initialSchedule(const Problem& problem, ScheduleDecoder& decoder) {
+    const vector<int> anyTeam(problem.jobCount, -1);
+    Schedule greedy = decoder.decode(problem.topologicalOrder, anyTeam);
+    Schedule critical = decoder.decode(criticalPathOrder(problem), anyTeam);
+    return critical.betterThan(greedy) ? critical : greedy;
+}
+
 // Print an incumbent between markers so the benchmark can recover it if the process is
 // stopped. Enabled by the SCHEDULING_PROGRESS environment variable.
 inline void checkpoint(const Schedule& schedule) {

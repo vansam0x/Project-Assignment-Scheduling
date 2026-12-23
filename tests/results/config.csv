@@ -1,2 +1,2 @@
 run_id,suite,time_limit_seconds,memory_mb,seeds,workers,jobs,cpsat_only
-20261204T044232Z,all,30.0,2048,1 2 3,8,3,False
+20261223T151513Z,all,30.0,2048,1 2 3,8,3,False

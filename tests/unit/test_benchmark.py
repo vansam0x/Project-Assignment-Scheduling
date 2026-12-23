@@ -59,10 +59,9 @@ class SharedBudgetTests(unittest.TestCase):
                 self.assertEqual(float(row['wall_limit_seconds']), 0.5)
                 self.assertEqual(int(row['memory_limit_mb']), 512)
                 self.assertNotEqual(row['count'], '')
-                expected_cost = 150 if row['algorithm'] in ('lpt', 'critical_path') else 145
                 self.assertEqual((int(row['count']), int(row['makespan']), int(row['cost'])),
-                                 (5, 235, expected_cost))
-                if row['algorithm'] in ('sa', 'multistart', 'alns'):
+                                 (5, 235, 145))
+                if row['algorithm'] in benchmark.RANDOMIZED:
                     self.assertGreater(float(row['seconds']), 0.3)
                 self.assertLess(float(row['seconds']), 1.0)
 
